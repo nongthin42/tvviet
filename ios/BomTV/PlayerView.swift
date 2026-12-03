@@ -679,7 +679,7 @@ final class PlayerView: UIView, UIGestureRecognizerDelegate {
                 } else if (!panAxisX && (t.y > 30 || v.y > 400)) || (panAxisX && (abs(t.x) > 120 || abs(v.x) > 800)) {
                     let dx: CGFloat = panAxisX ? (t.x < 0 ? -bounds.width - 40 : bounds.width + 40) : 0
                     UIView.animate(withDuration: 0.22, animations: {
-                        self.transform = CGAffineTransform(translationX: dx, y: panAxisX ? 0 : 120)
+                        self.transform = CGAffineTransform(translationX: dx, y: self.panAxisX ? 0 : 120)
                         self.alpha = 0
                     }, completion: { _ in
                         self.stop()
