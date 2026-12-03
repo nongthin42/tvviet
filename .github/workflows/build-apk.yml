@@ -25,23 +25,23 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Lấy khóa ký từ GitHub Secrets
+      - name: Lấy khóa ký (giải mã bằng GitHub Secrets)
         env:
-          KS: ${{ secrets.BOMTV_KEYSTORE }}
+          KEY_SECRET: ${{ secrets.BOMTV_KEY_SECRET }}
           BOMTV_KEY_PASS: ${{ secrets.BOMTV_KEY_PASS }}
         run: |
-          if [ -z "$KS" ]; then
-            echo "::warning::Chưa có secret BOMTV_KEYSTORE - APK dùng khóa tạm, không cập nhật đè được"
+          SECRET=$(printf '%s' "$KEY_SECRET" | tr -d ' \r\n\t')
+          if [ -z "$SECRET" ]; then
+            echo "::warning::Chưa có secret BOMTV_KEY_SECRET - APK dùng khóa tạm, không cập nhật đè được"
             exit 0
           fi
-          CLEAN=$(printf '%s' "$KS" | tr -cd 'A-Za-z0-9+/=')
-          echo "::notice::Độ dài khóa sau khi làm sạch: ${#CLEAN} ký tự (đúng là 3488)"
-          printf '%s' "$CLEAN" | base64 -d > app/bomtv-release.jks || { echo "::error::Secret BOMTV_KEYSTORE bị dán thiếu hoặc sai"; exit 1; }
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in app/bomtv-release.jks.enc -out app/bomtv-release.jks -pass env:SECRET \
+            || { echo "::error::Secret BOMTV_KEY_SECRET không đúng"; exit 1; }
           PASS=$(printf '%s' "$BOMTV_KEY_PASS" | tr -d ' \r\n\t')
           keytool -list -keystore app/bomtv-release.jks -storepass "$PASS" -alias bomtv > /dev/null \
-            || { echo "::error::Không mở được khóa: kiểm tra lại secret BOMTV_KEY_PASS (phải là bomtv2026) hoặc BOMTV_KEYSTORE"; exit 1; }
+            || { echo "::error::Secret BOMTV_KEY_PASS không đúng (phải là bomtv2026)"; exit 1; }
           echo "BOMTV_KEY_PASS=$PASS" >> "$GITHUB_ENV"
-          echo "Đã có khóa ký cố định"
+          echo "::notice::Đã có khóa ký cố định"
 
       - name: Đóng gói APK
         run: gradle assembleRelease -Pvc=${{ github.run_number }} --no-daemon --stacktrace

@@ -51,11 +51,11 @@ Mở thư mục `BomTV` trong Android Studio, rồi vào **Build → Build App B
 
 Mỗi lần mở, ứng dụng tự kiểm tra bản mới trên GitHub và hỏi bạn có muốn cập nhật không. Bạn cũng có thể vào **Cài đặt → Cập nhật ứng dụng** để kiểm tra bất cứ lúc nào. Lần đầu cập nhật, tivi sẽ hỏi quyền **Cho phép cài ứng dụng** cho Bờm TV: bật quyền đó rồi bấm Quay lại.
 
-Để bản mới cài đè được lên bản cũ, mọi bản build phải ký bằng cùng một khóa. Khóa này được cất trong **GitHub Secrets** của repository, không công khai, gồm hai mục:
-- `BOMTV_KEYSTORE`: khóa ký, mã hóa base64.
+Để bản mới cài đè được lên bản cũ, mọi bản build phải ký bằng cùng một khóa. Khóa nằm trong file mã hóa `app/bomtv-release.jks.enc`. Chỉ giải mã được bằng hai **GitHub Secrets**:
+- `BOMTV_KEY_SECRET`: mật mã giải mã file khóa.
 - `BOMTV_KEY_PASS`: mật khẩu của khóa.
 
-Đừng xóa hay thay hai secret này. Nếu thay, bản mới sẽ không cài đè được lên bản đang dùng.
+Đừng xóa hay đổi hai secret này. Nếu đổi, bản mới sẽ không cài đè được lên bản đang dùng.
 
 ## Nguồn thể thao
 
