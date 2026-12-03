@@ -1,4 +1,4 @@
-# Bờm TV – Ứng dụng xem truyền hình cho Android TV
+# Bờm TV – Ứng dụng xem truyền hình cho Android TV · Phát triển bởi dRagon studio
 
 Ứng dụng xem các kênh truyền hình Việt Nam trên Android TV và TV Box, điều khiển hoàn toàn bằng remote.
 
