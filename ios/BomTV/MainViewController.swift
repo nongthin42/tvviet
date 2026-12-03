@@ -3,7 +3,7 @@ import WebKit
 
 /// Màn hình chính: giao diện chọn kênh (index.html trong WKWebView) + trình phát gốc nổi phía trên.
 final class MainViewController: UIViewController, WKScriptMessageHandlerWithReply, WKNavigationDelegate, PlayerViewDelegate {
-    static let nativeAPI = 2
+    static let nativeAPI = 3
 
     private var web: WKWebView!
     private let playerView = PlayerView(frame: .zero)
@@ -247,12 +247,14 @@ final class MainViewController: UIViewController, WKScriptMessageHandlerWithRepl
 
         case "checkUpdate":
             let group = DispatchGroup()
-            var newWeb = 0, newApp = 0
+            var newWeb = 0, newApp = 0, needNative = false
             group.enter()
-            updater.checkWeb(current: loadedWebVersion, nativeAPI: MainViewController.nativeAPI) { v in newWeb = v; group.leave() }
+            updater.checkWeb(current: loadedWebVersion, nativeAPI: MainViewController.nativeAPI) { v, need in
+                newWeb = v; needNative = need; group.leave()
+            }
             group.enter()
             updater.checkApp(build: appBuild) { v in newApp = v; group.leave() }
-            group.notify(queue: .main) { replyHandler(["web": newWeb, "app": newApp], nil) }
+            group.notify(queue: .main) { replyHandler(["web": newWeb, "app": newApp, "needNative": needNative], nil) }
 
         case "reload":
             replyHandler(true, nil)

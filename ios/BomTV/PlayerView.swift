@@ -53,7 +53,6 @@ final class PlayerView: UIView, UIGestureRecognizerDelegate {
     private var sleepTimer: Timer?
     private var sleepMinutes = 0
     private var panAxisX = true
-    private var hintShown = UserDefaults.standard.bool(forKey: "gestureHint")
     private var epgKey = ""
     private var epgNow = ""
     private var epgTime = ""
@@ -203,7 +202,6 @@ final class PlayerView: UIView, UIGestureRecognizerDelegate {
         top.translatesAutoresizingMaskIntoConstraints = false
         overlay.addSubview(top)
 
-        hintLabel.text = "Vuốt ← → đổi kênh · vuốt ↓ thu nhỏ · chạm 2 lần để phóng to"
         hintLabel.font = .systemFont(ofSize: 11.5, weight: .medium)
         hintLabel.textColor = UIColor(white: 1, alpha: 0.85)
         hintLabel.translatesAutoresizingMaskIntoConstraints = false
@@ -413,11 +411,6 @@ final class PlayerView: UIView, UIGestureRecognizerDelegate {
         self.index = max(0, min(index, channels.count - 1))
         retried = false
         load()
-        if !hintShown {
-            hintShown = true
-            UserDefaults.standard.set(true, forKey: "gestureHint")
-            showControls(true, hideAfter: 5)
-        }
     }
 
     func stop() {
@@ -523,11 +516,7 @@ final class PlayerView: UIView, UIGestureRecognizerDelegate {
             sub.append(NSAttributedString(string: "  " + c.sub, attributes: [.foregroundColor: UIColor.bomSub]))
         }
         subLabel.attributedText = sub
-        if epgKey == c.key, !epgNext.isEmpty {
-            hintLabel.text = (epgTime.isEmpty ? "" : "Đang chiếu " + epgTime + " · ") + "Tiếp theo " + epgNext
-        } else if hintShown {
-            hintLabel.text = now.isEmpty ? nil : "Đang chiếu: " + now
-        }
+        hintLabel.text = (epgKey == c.key && !epgNext.isEmpty) ? "Tiếp theo " + epgNext : nil
         numLabel.text = String(format: "%02d", c.num)
         titleLabel.text = c.name
         let fav = favorites.contains(c.key)

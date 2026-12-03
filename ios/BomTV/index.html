@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0C10">
-<meta name="bom-web-version" content="4">
+<meta name="bom-web-version" content="5">
 <meta name="bom-native-min" content="2">
 <meta name="author" content="dRagon studio">
 <title>Bờm TV</title>
@@ -234,7 +234,6 @@ body.mini{padding-bottom:calc(84px + 72px + var(--sab))}
   <div class="hud" id="hud">
    <div class="ht"><span class="hno" id="hNo"></span><span id="hName"></span></div>
    <button class="hbig" id="hPlay" aria-label="Phát / tạm dừng"></button>
-   <span class="hint">Vuốt ← → đổi kênh · vuốt ↓ thu nhỏ</span>
    <div class="hbr"><button id="hPip" aria-label="Hình trong hình"><span data-i="pip"></span></button><button id="hFull" aria-label="Toàn màn hình"><span data-i="full"></span></button></div>
   </div>
   <div class="chtag" id="chtag"></div>
@@ -345,7 +344,7 @@ body.mini{padding-bottom:calc(84px + 72px + var(--sab))}
 <script>
 (function(){
 var DEF='https://iptv-org.github.io/iptv/countries/vn.m3u',SPORT_DEF='https://iptv-org.github.io/iptv/categories/sports.m3u',REPO='nongthin42/tvviet';
-var WEBV=4;
+var WEBV=5;
 var NAT=window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.native?webkit.messageHandlers.native:null;
 var ICONS={
  home:'<path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/>',
@@ -738,14 +737,14 @@ function checkUpdate(manual){
  if(!NAT){if(manual)$('updMsg').textContent='Chỉ kiểm tra được trong ứng dụng trên iPhone.';return}
  if(manual)$('updMsg').textContent='Đang kiểm tra…';
  NAT.postMessage({action:'checkUpdate'}).then(function(r){
-  r=r||{};var w=+r.web||0,a=+r.app||0;
+  r=r||{};var w=+r.web||0;
   if(w>WEBV){
-   $('updMsg').innerHTML='Đã tải bản cập nhật giao diện <b style="color:#fff">v'+w+'</b>. <a href="#" id="applyNow" style="color:var(--acc2);font-weight:700">Áp dụng ngay</a>';
+   $('updMsg').innerHTML='Đã tải bản cập nhật mới. <a href="#" id="applyNow" style="color:var(--acc2);font-weight:700">Cập nhật ngay</a>';
    $('applyNow').onclick=function(e){e.preventDefault();applyWeb()};
-   sheet({t:'Bờm TV có bản cập nhật mới',m:'Bản v'+w+' đã được tải về. Cập nhật ngay, không cần cài lại ứng dụng.',ok:'Cập nhật ngay',onOk:applyWeb});
-  }else if(a>info.build){
-   $('updMsg').innerHTML='Có bản ứng dụng mới <b style="color:#fff">1.'+a+'</b> (cần cài lại bằng Sideloadly/AltStore).';
-   if(manual)sheet({t:'Có bản ứng dụng mới 1.'+a,m:'Bản này cần cài lại file BomTV.ipa bằng Sideloadly hoặc AltStore.',ok:'Mở trang tải',onOk:function(){NAT.postMessage({action:'open',url:'https://github.com/'+REPO+'/releases/tag/ios-latest'})}});
+   sheet({t:'Bờm TV có bản cập nhật mới',m:'Bản mới đã được tải về. Chạm “Cập nhật ngay” để dùng luôn, không cần cài lại ứng dụng.',ok:'Cập nhật ngay',onOk:applyWeb});
+  }else if(r.needNative){
+   $('updMsg').innerHTML='Bản mới cần cài lại ứng dụng (file BomTV.ipa) bằng Sideloadly hoặc AltStore.';
+   if(manual)sheet({t:'Bản mới cần cài lại ứng dụng',m:'Bản cập nhật này thay đổi phần lõi của ứng dụng nên cần cài lại file BomTV.ipa bằng Sideloadly hoặc AltStore.',ok:'Mở trang tải',onOk:function(){NAT.postMessage({action:'open',url:'https://github.com/'+REPO+'/releases/tag/ios-latest'})}});
   }else if(manual)$('updMsg').textContent='Bạn đang dùng bản mới nhất.';
  }).catch(function(e){if(manual)$('updMsg').textContent='Không kiểm tra được: '+errMsg(e)});
 }
