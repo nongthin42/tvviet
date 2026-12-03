@@ -242,7 +242,7 @@ public class PlayerActivity extends Activity {
     private ListView panelList() {
         ListView lv = new ListView(this);
         lv.setDivider(null);
-        lv.setSelector(round(0x40FFA53A, 10));
+        lv.setSelector(round(0x6BF28C18, 12));
         lv.setDrawSelectorOnTop(false);
         lv.setItemsCanFocus(false);
         lv.setVerticalScrollBarEnabled(false);

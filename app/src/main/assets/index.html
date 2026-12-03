@@ -33,7 +33,7 @@ svg.i{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.9;
 .nv svg{width:1.75rem;height:1.75rem}
 .nv span{margin-left:1.1rem;font-size:1.15rem;font-weight:600;opacity:0;transition:opacity .15s}
 .side.open .nv span{opacity:1}
-.nv.cur{color:#fff}
+.nv.cur{color:#fff;background:#141821}
 .nv.cur::before{content:"";position:absolute;left:0;top:.9rem;bottom:.9rem;width:.22rem;border-radius:.2rem;background:#FFA53A}
 .nv:focus{background:#F3F5FA;color:#0B0D12}
 .nv:focus::before{display:none}
@@ -60,11 +60,12 @@ svg.i{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.9;
 /* ===== HERO ===== */
 .hero{flex:none;position:relative;height:17rem;display:flex;align-items:center;padding:0 3rem 0 2rem;overflow:hidden}
 .hero .bg{position:absolute;top:0;left:0;right:0;bottom:0;transition:background .35s}
+.hero .bg:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,rgba(0,0,0,0) 1.2px);background-size:1.1rem 1.1rem;opacity:.6}
 .hero .bg:after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,#07080C 25%,rgba(7,8,12,.55) 60%,rgba(7,8,12,0)),linear-gradient(0deg,#07080C,rgba(7,8,12,0) 40%)}
 .hero .tx{position:relative;flex:1;min-width:0}
 .hero .meta{display:flex;align-items:center;font-size:.95rem;color:#C9D0DE;margin-bottom:.7rem}
 .chno{display:inline-flex;align-items:center;height:1.8rem;padding:0 .7rem;border-radius:.45rem;background:#F28C18;color:#fff;font-weight:800;margin-right:.8rem;font-variant-numeric:tabular-nums}
-.hero h2{margin:0;font-size:3.3rem;line-height:1.05;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero h2{text-shadow:0 .4rem 2rem rgba(0,0,0,.5);margin:0;font-size:3.3rem;line-height:1.05;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero p{margin:.55rem 0 1.3rem;font-size:1.05rem;color:#97A0B3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero .acts{display:flex}
 .btn{display:inline-flex;align-items:center;height:3rem;padding:0 1.5rem;border-radius:.8rem;background:rgba(255,255,255,.1);font-size:1.05rem;font-weight:700;margin-right:.8rem;color:#E6EAF2;white-space:nowrap;transition:transform .15s}
@@ -76,7 +77,7 @@ svg.i{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.9;
 .hero .big{position:relative;width:12rem;height:12rem;flex:none;margin-left:2rem;margin-right:3rem}
 .lg{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:22%;color:#fff;font-weight:800;letter-spacing:-.02em;text-align:center;line-height:1}
 .lg img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;padding:13%;background:#fff}
-.hero .big .lg{width:100%;height:100%;font-size:2.4rem;box-shadow:0 2rem 5rem rgba(0,0,0,.6)}
+.hero .big .lg{width:100%;height:100%;font-size:2.4rem;box-shadow:0 2rem 5rem rgba(0,0,0,.6),0 0 7rem var(--glow,rgba(242,140,24,.35));transition:box-shadow .35s}
 /* ===== ROWS / CARDS ===== */
 .vs{position:relative;flex:1;overflow:hidden}
 .rw{padding-top:.4rem}
@@ -94,7 +95,7 @@ svg.i{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.9;
 .th .gw{position:absolute;left:.55rem;bottom:.5rem;height:1.3rem;padding:0 .4rem;border-radius:.35rem;background:#FF9F0A;color:#1A1000;font-size:.7rem;font-weight:800;display:flex;align-items:center}
 .card .nm{margin-top:.6rem;font-size:1rem;font-weight:600;color:#C9D0DE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .sb{font-size:.8rem;color:#7D8699;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card:focus .th{transform:scale(1.09);box-shadow:0 0 0 .2rem #fff,0 1.2rem 2.6rem rgba(0,0,0,.75);border-color:transparent}
+.card:focus .th{transform:scale(1.09);box-shadow:0 0 0 .2rem #fff,0 1.2rem 2.6rem rgba(0,0,0,.75),0 0 3rem rgba(242,140,24,.3);border-color:transparent}
 .card:focus .nm{color:#fff}
 .card.cur .th{box-shadow:0 0 0 .15rem #FFA53A}
 .card:focus.cur .th{box-shadow:0 0 0 .2rem #fff,0 1.2rem 2.6rem rgba(0,0,0,.75)}
@@ -145,7 +146,28 @@ svg.i{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.9;
 .empty{margin:3rem 3rem 0 2rem;padding:3rem;border-radius:1.2rem;border:1px dashed rgba(255,255,255,.12);text-align:center;color:#97A0B3}
 .empty b{display:block;font-size:1.5rem;color:#fff;margin-bottom:.4rem}
 .empty .acts{margin-top:1.4rem;display:flex;justify-content:center}
-.sets{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-gap:1.4rem;padding:1.4rem 3rem 2rem 2rem}
+.setw{flex:1;display:flex;min-height:0}
+.stabs{flex:none;width:19rem;padding:1.4rem 1rem 1rem 2rem;border-right:1px solid rgba(255,255,255,.06)}
+.stab{position:relative;display:flex;align-items:center;height:3.5rem;padding:0 1.1rem;margin-bottom:.35rem;border-radius:.9rem;color:#97A0B3;font-size:1.08rem;font-weight:600;white-space:nowrap}
+.stab svg{width:1.45rem;height:1.45rem;margin-right:.9rem}
+.stab.on{background:#161A24;color:#fff}
+.stab.on:before{content:"";position:absolute;left:0;top:.9rem;bottom:.9rem;width:.22rem;border-radius:.2rem;background:#F28C18}
+.stab:focus{background:#F3F5FA;color:#0B0D12}.stab:focus:before{display:none}
+.stab .udot{display:none;width:.6rem;height:.6rem;border-radius:50%;background:#34C759;margin-left:auto}
+.stab.upd .udot{display:block}
+.spane{padding:1.4rem 3rem 2rem 2rem}
+.spn{display:none;max-width:52rem}.spn.on{display:block;animation:spin .25s ease}
+@keyframes spin{from{opacity:0;transform:translateX(1rem)}}
+.spn .pn{margin-bottom:1.2rem}
+.hintp{margin:.4rem 0 0;font-size:.9rem;color:#97A0B3}
+.about{display:flex;align-items:center;padding:1.6rem 1.6rem;margin-bottom:1.2rem;border-radius:1.2rem;background:radial-gradient(70% 140% at 0% 0%,rgba(242,140,24,.28),rgba(0,0,0,0) 70%),linear-gradient(135deg,#1A1610,#0E1119);border:1px solid rgba(242,140,24,.18)}
+.about img{width:6rem;height:6rem;border-radius:22%;box-shadow:0 1rem 2.4rem rgba(0,0,0,.5)}
+.about .at{margin-left:1.6rem}
+.about h2{margin:0;font-size:2.2rem;font-weight:800;letter-spacing:-.02em}
+.about p{margin:.2rem 0 .6rem;color:#C9D0DE;font-size:1.05rem}
+.about .ver{display:inline-flex;align-items:center;height:1.9rem;padding:0 .8rem;border-radius:1rem;background:rgba(255,255,255,.08);font-size:.9rem;color:#C9D0DE}
+.about .ver b{color:#fff;margin-left:.35rem}
+.dev{color:#34C759!important;font-weight:800}
 .pn{background:#0E1119;border:1px solid rgba(255,255,255,.07);border-radius:1.1rem;padding:1.4rem 1.5rem}
 .pn h3{margin:0 0 .3rem;font-size:1.2rem}
 .pn>p{margin:0 0 1rem;font-size:.9rem;color:#97A0B3}
@@ -276,57 +298,101 @@ svg.i{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.9;
   <section class="page" id="pg-fav"><div class="vs" id="favs"></div></section>
 
   <section class="page" id="pg-set">
-   <div class="vs" id="setv">
-    <div class="sets">
-     <div class="pn">
-      <h3>Nguồn danh sách kênh (M3U)</h3>
-      <p>Khi nguồn đổi link, chọn ô bên dưới để nhập link mới rồi chọn “Lưu &amp; cập nhật”.</p>
-      <input class="inp f" id="url" type="url" spellcheck="false" autocomplete="off" data-fid="set:url">
-      <div class="row">
-       <div class="btn pri f" tabindex="-1" id="save" data-fid="set:save"><span data-i="refresh"></span>Lưu &amp; cập nhật</div>
-       <div class="btn f" tabindex="-1" id="reset" data-fid="set:reset">Link mặc định</div>
-       <div class="btn f" tabindex="-1" id="reload" data-fid="set:reload">Tải lại danh sách</div>
+   <div class="setw">
+    <nav class="stabs" id="stabs">
+     <div class="stab f on" tabindex="-1" data-stab="upd" data-fid="st:upd"><span data-i="refresh"></span><span>Cập nhật &amp; giới thiệu</span><i class="udot"></i></div>
+     <div class="stab f" tabindex="-1" data-stab="src" data-fid="st:src"><span data-i="tv"></span><span>Nguồn kênh</span></div>
+     <div class="stab f" tabindex="-1" data-stab="sport" data-fid="st:sport"><span data-i="ball"></span><span>Nguồn thể thao</span></div>
+     <div class="stab f" tabindex="-1" data-stab="epg" data-fid="st:epg"><span data-i="cal"></span><span>Lịch phát sóng</span></div>
+     <div class="stab f" tabindex="-1" data-stab="view" data-fid="st:view"><span data-i="gear"></span><span>Hiển thị &amp; phát</span></div>
+     <div class="stab f" tabindex="-1" data-stab="data" data-fid="st:data"><span data-i="trash"></span><span>Dữ liệu</span></div>
+    </nav>
+    <div class="vs spane" id="setv">
+
+     <div class="spn on" id="sp-upd">
+      <div class="about">
+       <img id="aboutLogo" alt="">
+       <div class="at">
+        <h2>Bờm TV</h2>
+        <p>Truyền hình Việt Nam trên tivi nhà bạn</p>
+        <div class="ver">Phiên bản <b id="iVer">1.0</b></div>
+       </div>
+      </div>
+      <div class="pn">
+       <h3>Cập nhật ứng dụng</h3>
+       <div class="upmsg" id="updMsg">Ứng dụng tự kiểm tra bản mới mỗi lần mở.</div>
+       <div class="prog" id="updProg"><i id="updBar"></i></div>
+       <div class="row"><div class="btn pri f" tabindex="-1" id="updBtn" data-fid="set:upd"><span data-i="refresh"></span><span id="updTxt">Kiểm tra bản mới</span></div></div>
+      </div>
+      <div class="pn">
+       <div class="kv"><span>Số kênh</span><span id="iCount">—</span></div>
+       <div class="kv"><span>Danh sách cập nhật lúc</span><span id="iAt">—</span></div>
+       <div class="kv"><span>Nguồn kênh Việt Nam</span><span id="iSrc">—</span></div>
+       <div class="kv"><span>Phát triển bởi</span><span class="dev">dRagon studio</span></div>
       </div>
      </div>
-     <div class="pn">
-      <h3>Cập nhật ứng dụng</h3><p>Phiên bản đang dùng: <b id="iVer" style="color:#fff">1.0</b></p>
-      <div class="upmsg" id="updMsg">Ứng dụng tự kiểm tra bản mới mỗi lần mở.</div>
-      <div class="prog" id="updProg"><i id="updBar"></i></div>
-      <div class="row"><div class="btn pri f" tabindex="-1" id="updBtn" data-fid="set:upd"><span data-i="refresh"></span><span id="updTxt">Kiểm tra bản mới</span></div></div>
-     </div>
-     <div class="pn">
-      <h3>Nguồn thể thao (M3U)</h3>
-      <p>Bật/tắt từng nguồn bằng OK. Kênh từ các nguồn này hiện ở trang “Thể thao”.</p>
-      <div id="slist"></div>
-      <input class="inp f" id="surl" type="url" spellcheck="false" autocomplete="off" placeholder="Thêm nguồn: https://…/playlist.m3u" data-fid="set:surl">
-      <div class="row">
-       <div class="btn pri f" tabindex="-1" id="ssave" data-fid="set:ssave"><span data-i="plus"></span>Thêm nguồn</div>
-       <div class="btn f" tabindex="-1" id="sreset" data-fid="set:sreset">Khôi phục mặc định</div>
+
+     <div class="spn" id="sp-src">
+      <div class="pn">
+       <h3>Nguồn danh sách kênh (M3U)</h3>
+       <p>Khi nguồn đổi link, chọn ô bên dưới để nhập link mới rồi chọn “Lưu &amp; cập nhật”.</p>
+       <input class="inp f" id="url" type="url" spellcheck="false" autocomplete="off" data-fid="set:url">
+       <div class="row">
+        <div class="btn pri f" tabindex="-1" id="save" data-fid="set:save"><span data-i="refresh"></span>Lưu &amp; cập nhật</div>
+        <div class="btn f" tabindex="-1" id="reset" data-fid="set:reset">Link mặc định</div>
+        <div class="btn f" tabindex="-1" id="reload" data-fid="set:reload">Tải lại danh sách</div>
+       </div>
       </div>
      </div>
-     <div class="pn">
-      <h3>Thông tin</h3><p>Danh sách tự làm mới mỗi lần mở ứng dụng.</p>
-      <div class="kv"><span>Nguồn kênh Việt Nam</span><span id="iSrc">—</span></div>
-      <div class="kv"><span>Số kênh</span><span id="iCount">—</span></div>
-      <div class="kv"><span>Cập nhật lúc</span><span id="iAt">—</span></div>
-      <div class="kv"><span>Phát triển bởi</span><span style="color:#FFA53A;font-weight:700">dRagon studio</span></div>
+
+     <div class="spn" id="sp-sport">
+      <div class="pn">
+       <h3>Các nguồn thể thao (M3U)</h3>
+       <p>Bấm OK để bật/tắt từng nguồn. Kênh từ các nguồn này hiện ở trang “Thể thao”.</p>
+       <div id="slist"></div>
+      </div>
+      <div class="pn">
+       <h3>Thêm nguồn mới</h3>
+       <input class="inp f" id="surl" type="url" spellcheck="false" autocomplete="off" placeholder="https://…/playlist.m3u" data-fid="set:surl">
+       <div class="row">
+        <div class="btn pri f" tabindex="-1" id="ssave" data-fid="set:ssave"><span data-i="plus"></span>Thêm nguồn</div>
+        <div class="btn f" tabindex="-1" id="sreset" data-fid="set:sreset">Khôi phục mặc định</div>
+       </div>
+      </div>
      </div>
-     <div class="pn">
-      <h3>Lịch phát sóng (EPG)</h3>
-      <p>Link lịch dạng XMLTV (.xml) hoặc JSON của Bờm TV. Để trống để dùng nguồn mặc định.</p>
-      <input class="inp f" id="eurl" type="url" spellcheck="false" autocomplete="off" data-fid="set:eurl">
-      <div class="row"><div class="btn pri f" tabindex="-1" id="esave" data-fid="set:esave"><span data-i="refresh"></span>Lưu &amp; tải lịch</div><div class="btn f" tabindex="-1" id="ereset" data-fid="set:ereset">Mặc định</div></div>
-      <p id="estat" style="margin:.4rem 0 0;font-size:.9rem;color:#97A0B3">Chưa có dữ liệu lịch phát sóng.</p>
+
+     <div class="spn" id="sp-epg">
+      <div class="pn">
+       <h3>Lịch phát sóng (EPG)</h3>
+       <p>Link lịch dạng XMLTV (.xml) hoặc JSON của Bờm TV. Để trống để dùng nguồn mặc định.</p>
+       <input class="inp f" id="eurl" type="url" spellcheck="false" autocomplete="off" data-fid="set:eurl">
+       <div class="row"><div class="btn pri f" tabindex="-1" id="esave" data-fid="set:esave"><span data-i="refresh"></span>Lưu &amp; tải lịch</div><div class="btn f" tabindex="-1" id="ereset" data-fid="set:ereset">Mặc định</div></div>
+       <p id="estat" class="hintp">Chưa có dữ liệu lịch phát sóng.</p>
+      </div>
      </div>
-     <div class="pn">
-      <h3>Hiển thị &amp; phát</h3><p>Lưu trên tivi này.</p>
-      <div class="tg f" tabindex="-1" id="tGeo" data-fid="set:geo"><span>Ẩn kênh giới hạn khu vực</span><span class="sw"></span></div>
-      <div class="tg f" tabindex="-1" id="tAuto" data-fid="set:auto"><span>Tự phát kênh xem gần nhất khi mở</span><span class="sw"></span></div>
+
+     <div class="spn" id="sp-view">
+      <div class="pn">
+       <h3>Hiển thị &amp; phát</h3><p>Lưu trên tivi này.</p>
+       <div class="tg f" tabindex="-1" id="tGeo" data-fid="set:geo"><span>Ẩn kênh giới hạn khu vực</span><span class="sw"></span></div>
+       <div class="tg f" tabindex="-1" id="tAuto" data-fid="set:auto"><span>Tự phát kênh xem gần nhất khi mở</span><span class="sw"></span></div>
+      </div>
+      <div class="pn">
+       <h3>Khi đang xem</h3>
+       <div class="kv"><span>▲ ▼ / CH+ CH−</span><span>Đổi kênh</span></div>
+       <div class="kv"><span>OK hoặc ◀</span><span>Danh sách kênh</span></div>
+       <div class="kv"><span>▶ hoặc Menu</span><span>Yêu thích · khung hình · hẹn giờ tắt</span></div>
+       <div class="kv"><span>0–9</span><span>Gõ số kênh</span></div>
+      </div>
      </div>
-     <div class="pn">
-      <h3>Dữ liệu</h3><p>Chọn hai lần để xác nhận xóa.</p>
-      <div class="row"><div class="btn f" tabindex="-1" id="clrR" data-fid="set:clr1"><span data-i="trash"></span><span>Xóa lịch sử xem</span></div><div class="btn f" tabindex="-1" id="clrF" data-fid="set:clr2"><span data-i="trash"></span><span>Xóa yêu thích</span></div></div>
+
+     <div class="spn" id="sp-data">
+      <div class="pn">
+       <h3>Dữ liệu</h3><p>Chọn hai lần để xác nhận xóa.</p>
+       <div class="row"><div class="btn f" tabindex="-1" id="clrR" data-fid="set:clr1"><span data-i="trash"></span><span>Xóa lịch sử xem</span></div><div class="btn f" tabindex="-1" id="clrF" data-fid="set:clr2"><span data-i="trash"></span><span>Xóa yêu thích</span></div></div>
+      </div>
      </div>
+
     </div>
    </div>
   </section>
@@ -340,7 +406,7 @@ svg.i{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.9;
   <span class="k"><span class="kc">0–9</span>Gõ số kênh</span>
   <span class="k"><span class="kc">↩</span>Quay lại</span>
   <span class="sp"></span>
-  <span id="fstat">Đang tải…</span><span style="margin-left:1.6rem;color:#6F788B">Phát triển bởi <b style="color:#C9D0DE">dRagon studio</b></span>
+  <span id="fstat">Đang tải…</span><span style="margin-left:1.6rem;color:#6F788B">Phát triển bởi <b style="color:#34C759">dRagon studio</b></span>
  </footer>
 </div>
 
@@ -367,6 +433,7 @@ var ICONS={
  refresh:'<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/>',
  play:'<path d="M7 4.5v15l13-7.5z" fill="currentColor"/>',
  trash:'<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/>',
+ tv:'<rect x="3" y="5" width="18" height="12.5" rx="2.5"/><path d="M8.5 21h7M12 17.5V21"/>',
  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',plus:'<path d="M12 5v14M5 12h14"/>',
  ball:'<circle cx="12" cy="12" r="8.5"/><path d="M12 8l3.4 2.5-1.3 4H9.9l-1.3-4z"/><path d="M12 3.5V8M15.4 10.5l4-1.5M14.1 14.5l2.4 3.6M9.9 14.5l-2.4 3.6M8.6 10.5l-4-1.5"/>'
 };
@@ -524,7 +591,7 @@ function setHero(c){
  $('hProv').textContent=p.t;
  $('hName').textContent=c.name;
  $('hSub').textContent=[c.cats.join(', '),c.q?ql(c.q)+' '+c.q:'',c.geo?'Có thể bị giới hạn khu vực':'',c.n247?'Không phát 24/7':''].filter(Boolean).join(' · ');
- $('hLogo').innerHTML='<div class="lg" style="'+bgOf(c)+'">'+esc(short(c.name))+img(c)+'</div>';
+ $('hLogo').style.setProperty('--glow',p.g);$('hLogo').innerHTML='<div class="lg" style="'+bgOf(c)+'">'+esc(short(c.name))+img(c)+'</div>';
  var f=isFav(c);$('hFav').classList.toggle('on',f);$('hFavT').textContent=f?'Đã yêu thích':'Yêu thích';
  heroNow(c);
 }
@@ -578,7 +645,7 @@ function renderSport(){
  var r=st.sf==='all'?vs.concat(it):st.sf==='vn'?vs:it.filter(function(c){return 'cc:'+c.cc===st.sf});lists.sport=r;
  var h='';
  if(!st.all.length)h=emptyBox('Đang tải danh sách kênh…','');
- else if(!r.length)h=emptyBox('Chưa có kênh thể thao',anySport()?'Đang tải nguồn thể thao hoặc nguồn chưa có kênh.':'Nguồn thể thao quốc tế đang tắt.','<div class="btn pri f" tabindex="-1" data-go="set" data-fid="e:sset">Mở Cài đặt nguồn</div>');
+ else if(!r.length)h=emptyBox('Chưa có kênh thể thao',anySport()?'Đang tải nguồn thể thao hoặc nguồn chưa có kênh.':'Nguồn thể thao quốc tế đang tắt.','<div class="btn pri f" tabindex="-1" data-go="set" data-stabgo="sport" data-fid="e:sset">Mở Cài đặt nguồn</div>');
  else{h='<div class="grid">'+r.slice(0,sportLimit).map(function(c){return card(c,'sport')}).join('')+(r.length>sportLimit?moreCard('sport','more:sport',r.length,'Hiện thêm '+Math.min(60,r.length-sportLimit)+' kênh ›'):'')+'</div>'}
  $('sport').innerHTML=h;
  if(st.page==='sport')$('crumb').textContent=r.length+' kênh';
@@ -604,7 +671,7 @@ function focusDefault(){
   else if(p==='list')el=document.querySelector('#list .card')||document.querySelector('.chip.on');
   else if(p==='fav')el=document.querySelector('#favs .f');
   else if(p==='sport')el=document.querySelector('#sport .card')||document.querySelector('#schips .chip.on');
-  else if(p==='set')el=$('url');
+  else if(p==='set')el=document.querySelector('.stab.on');
  }
  focus(el||document.querySelector('.nv.cur'));
 }
@@ -614,12 +681,15 @@ function restore(f){var el=findFid(f);if(el)focus(el,true)}
 
 /* ---------- Điều hướng bằng remote (D-pad) ---------- */
 function visible(el){if(!el)return false;var pg=el.closest('.page');if(pg&&!pg.classList.contains('on'))return false;var r=el.getBoundingClientRect();return r.width>0&&r.height>0}
+function showStab(k){[].forEach.call(document.querySelectorAll('.stab'),function(e){e.classList.toggle('on',e.getAttribute('data-stab')===k)});[].forEach.call(document.querySelectorAll('.spn'),function(e){e.classList.toggle('on',e.id==='sp-'+k)});$('setv').scrollTop=0;stabCur=k}
+var stabCur='upd';
 function scopeEl(){if($('dlg').classList.contains('on'))return $('dlg');if($('sch').classList.contains('on'))return $('sch');return document}
 function focus(el,silent){
  if(!el)return;
  try{el.focus({preventScroll:true})}catch(e){el.focus()}
  reveal(el);
  $('side').classList.toggle('open',!!el.closest('.side'));
+ if(el.classList.contains('stab')&&el.getAttribute('data-stab')!==stabCur)showStab(el.getAttribute('data-stab'));
  var f=el.getAttribute('data-fid');
  if(f&&!el.closest('.side')&&!el.closest('.dlg'))lastFid[st.page]=f;
  var row=el.getAttribute('data-row');if(row)rowMem[row]=f;
@@ -661,6 +731,9 @@ function move(dir){
   if(row&&row!==cur.getAttribute('data-row')&&rowMem[row]){var m=findFid(rowMem[row]);if(m)best=m}
  }
  if(best.closest('.side')&&!cur.closest('.side'))best=document.querySelector('.nv.cur')||best;
+ if(best.closest('.stabs')&&!cur.closest('.stabs')&&!cur.closest('.side'))best=document.querySelector('.stab.on')||best;
+ if(cur.closest('.stabs')&&dir==='right'){var fp=document.querySelector('.spn.on .f');if(fp)best=fp}
+ if(cur.closest('.stabs')&&(dir==='up'||dir==='down')&&!best.closest('.stabs'))return;
  if(dir==='right'&&cur.closest('.side')&&!best.closest('.side')){var back=findFid(lastFid[st.page]);if(back)best=back}
  focus(best);
 }
@@ -714,7 +787,7 @@ function toggleFav(c){if(!c)return;var i=st.fav.indexOf(c.key);if(i>=0)st.fav.sp
 var armed={};
 function activate(el){
  if(!el)return;
- var go=el.getAttribute('data-go');if(go){show(go);return}
+ var go=el.getAttribute('data-go');if(go){var sg=el.getAttribute('data-stabgo');if(sg){showStab(sg);lastFid.set=null}show(go);return}
  var k=el.getAttribute('data-k');if(k){play(byKey(k));return}
  var fl=el.getAttribute('data-filter');
  if(fl==='go:sport'){st.sf='all';renderSport();show('sport');return}
@@ -764,6 +837,7 @@ function tvBack(){
  var a=document.activeElement,inSide=a&&a.closest&&a.closest('.side');
  if(a&&(a.id==='url'||a.id==='eurl'||a.id==='surl')){focus($(a.id==='eurl'?'esave':a.id==='surl'?'ssave':'save'));return true}
  if(st.page==='search'&&st.q&&!inSide){st.q=st.q.slice(0,-1);renderSearch();return true}
+ if(st.page==='set'&&a&&a.closest&&a.closest('.spane')){focus(document.querySelector('.stab.on'));return true}
  if(!inSide&&st.page!=='home'){focus(document.querySelector('.nv.cur'));return true}
  if(inSide&&st.page!=='home'){show('home');return true}
  if(st.page==='home'&&!inSide&&$('rows').scrollTop>10){$('rows').scrollTop=0;focus($('hPlay'));return true}
@@ -840,7 +914,7 @@ function load(manual){
 var REPO='nongthin42/tvviet',upd=null;
 function verCode(){try{return AND&&AND.versionCode?AND.versionCode():0}catch(e){return 0}}
 function setUpd(t,p){$('updMsg').textContent=t;$('updProg').classList.toggle('on',p!=null);if(p!=null)$('updBar').style.width=Math.max(2,p)+'%'}
-function markUpd(){[].forEach.call(document.querySelectorAll('.nv[data-go=set]'),function(e){e.classList.toggle('upd',!!upd)});$('updTxt').textContent=upd?'Cập nhật lên bản '+upd.name:'Kiểm tra bản mới'}
+function markUpd(){[].forEach.call(document.querySelectorAll('.nv[data-go=set],.stab[data-stab=upd]'),function(e){e.classList.toggle('upd',!!upd)});$('updTxt').textContent=upd?'Cập nhật lên bản '+upd.name:'Kiểm tra bản mới'}
 function checkUpdate(manual){
  if(!AND||!AND.installUpdate){if(manual)setUpd('Chỉ cập nhật được trong ứng dụng Bờm TV trên tivi.');return}
  if(manual)setUpd('Đang kiểm tra bản mới…');
@@ -848,7 +922,7 @@ function checkUpdate(manual){
   var m=String(j.body||'').match(/versionCode=(\d+)/),vc=m?parseInt(m[1],10):0,a=(j.assets||[]).filter(function(x){return /\.apk$/i.test(x.name)})[0];
   if(a&&vc>verCode()){upd={vc:vc,name:'1.'+vc,url:a.browser_download_url};markUpd();
    if(manual)setUpd('Đã có bản mới 1.'+vc+'. Chọn “Cập nhật lên bản 1.'+vc+'” để tải và cài.');
-   else if(!$('dlg').classList.contains('on'))openDlg({t:'Có bản Bờm TV mới ('+upd.name+')',m:'Cập nhật ngay để dùng các tính năng và bản sửa lỗi mới nhất?',ok:'Cập nhật',no:'Để sau',onOk:function(){show('set',true);focus($('updBtn'));startUpdate()}});
+   else if(!$('dlg').classList.contains('on'))openDlg({t:'Có bản Bờm TV mới ('+upd.name+')',m:'Cập nhật ngay để dùng các tính năng và bản sửa lỗi mới nhất?',ok:'Cập nhật',no:'Để sau',onOk:function(){showStab('upd');show('set',true);focus($('updBtn'));startUpdate()}});
   }else{upd=null;markUpd();if(manual)setUpd('Bạn đang dùng bản mới nhất ('+$('iVer').textContent+').')}
  }).catch(function(e){if(manual)setUpd('Không kiểm tra được: '+e.message)});
 }
@@ -863,7 +937,7 @@ tick();setInterval(tick,10000);
 if(AND&&AND.version)try{$('iVer').textContent=AND.version()}catch(e){}
 
 /* ---------- Khởi động ---------- */
-$('url').value=S.get('url',DEF);$('surl').value='';
+$('url').value=S.get('url',DEF);$('surl').value='';try{$('aboutLogo').src=document.querySelector('.logo img').src}catch(e){}
 renderKeys();
 var cache=S.get('cache',null),scache=S.get('scache',null);
 if(cache&&cache.t){try{var l=combine(cache.t,scache?(Array.isArray(scache)?scache:[scache.t]):null);if(l.length){st.all=l;st.at=cache.at}}catch(e){}}
