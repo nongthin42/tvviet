@@ -47,6 +47,20 @@ Mở thư mục `BomTV` trong Android Studio, rồi vào **Build → Build App B
    - Ứng dụng **Send Files to TV**.
 3. Mở file APK để cài. Biểu tượng **Bờm TV** sẽ xuất hiện trên màn hình chính của Android TV.
 
+## Cập nhật ứng dụng
+
+Mỗi lần mở, ứng dụng tự kiểm tra bản mới trên GitHub và hỏi bạn có muốn cập nhật không. Bạn cũng có thể vào **Cài đặt → Cập nhật ứng dụng** để kiểm tra bất cứ lúc nào. Lần đầu cập nhật, tivi sẽ hỏi quyền **Cho phép cài ứng dụng** cho Bờm TV: bật quyền đó rồi bấm Quay lại.
+
+Để bản mới cài đè được lên bản cũ, mọi bản build phải ký bằng cùng một khóa. Khóa này được cất trong **GitHub Secrets** của repository, không công khai, gồm hai mục:
+- `BOMTV_KEYSTORE`: khóa ký, mã hóa base64.
+- `BOMTV_KEY_PASS`: mật khẩu của khóa.
+
+Đừng xóa hay thay hai secret này. Nếu thay, bản mới sẽ không cài đè được lên bản đang dùng.
+
+## Nguồn thể thao
+
+Trang **Thể thao** gồm hai phần: các kênh thể thao Việt Nam, và kênh thể thao quốc tế lấy từ `https://iptv-org.github.io/iptv/categories/sports.m3u`. Kênh quốc tế lọc được theo quốc gia. Bạn có thể đổi hoặc tắt nguồn thể thao quốc tế trong **Cài đặt**.
+
 ## Tùy chỉnh
 
 - **Giao diện**: sửa file `app/src/main/assets/index.html`. Có thể mở thử file này trên trình duyệt máy tính và điều khiển bằng phím mũi tên, Enter và Esc.
