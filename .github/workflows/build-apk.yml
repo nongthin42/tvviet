@@ -30,7 +30,7 @@ jobs:
           KEY_SECRET: ${{ secrets.BOMTV_KEY_SECRET }}
           BOMTV_KEY_PASS: ${{ secrets.BOMTV_KEY_PASS }}
         run: |
-          SECRET=$(printf '%s' "$KEY_SECRET" | tr -d ' \r\n\t')
+          export SECRET=$(printf '%s' "$KEY_SECRET" | tr -d ' \r\n\t')
           if [ -z "$SECRET" ]; then
             echo "::warning::Chưa có secret BOMTV_KEY_SECRET - APK dùng khóa tạm, không cập nhật đè được"
             exit 0
