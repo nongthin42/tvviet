@@ -179,7 +179,8 @@ public class PlayerActivity extends Activity {
         tName = text(30, Color.WHITE, true);
         tName.setSingleLine(true);
         tSub = text(15, Color.parseColor("#B9C0CE"), false);
-        tSub.setSingleLine(true);
+        tSub.setMaxLines(2);
+        tSub.setLineSpacing(0, 1.2f);
         col.addView(tName);
         col.addView(tSub);
         osd.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -269,7 +270,8 @@ public class PlayerActivity extends Activity {
         int num = c.optInt("num");
         tNum.setText(num < 10 ? "0" + num : String.valueOf(num));
         tName.setText((FAVS.contains(c.optString("k")) ? "★ " : "") + c.optString("n"));
-        tSub.setText(c.optString("g"));
+        String epg = c.optString("e", "");
+        tSub.setText(epg.isEmpty() ? c.optString("g") : epg + "\n" + c.optString("g"));
         osd.setVisibility(View.VISIBLE);
         h.removeCallbacks(hideOsd);
         h.postDelayed(hideOsd, 5000);

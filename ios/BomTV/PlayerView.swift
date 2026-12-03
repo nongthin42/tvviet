@@ -54,6 +54,10 @@ final class PlayerView: UIView, UIGestureRecognizerDelegate {
     private var sleepMinutes = 0
     private var panAxisX = true
     private var hintShown = UserDefaults.standard.bool(forKey: "gestureHint")
+    private var epgKey = ""
+    private var epgNow = ""
+    private var epgTime = ""
+    private var epgNext = ""
     private static let imageCache = NSCache<NSString, UIImage>()
 
     // Lớp điều khiển trên video
@@ -511,9 +515,19 @@ final class PlayerView: UIView, UIGestureRecognizerDelegate {
     private func updateInfo() {
         guard let c = current else { return }
         nameLabel.text = c.name
+        let now = epgKey == c.key ? epgNow : c.epgNow
         let sub = NSMutableAttributedString(string: "● Trực tiếp", attributes: [.foregroundColor: UIColor.bomLive, .font: UIFont.systemFont(ofSize: 12.5, weight: .bold)])
-        if !c.sub.isEmpty { sub.append(NSAttributedString(string: "  " + c.sub, attributes: [.foregroundColor: UIColor.bomSub])) }
+        if !now.isEmpty {
+            sub.append(NSAttributedString(string: "  " + now, attributes: [.foregroundColor: UIColor(white: 0.88, alpha: 1)]))
+        } else if !c.sub.isEmpty {
+            sub.append(NSAttributedString(string: "  " + c.sub, attributes: [.foregroundColor: UIColor.bomSub]))
+        }
         subLabel.attributedText = sub
+        if epgKey == c.key, !epgNext.isEmpty {
+            hintLabel.text = (epgTime.isEmpty ? "" : "Đang chiếu " + epgTime + " · ") + "Tiếp theo " + epgNext
+        } else if hintShown {
+            hintLabel.text = now.isEmpty ? nil : "Đang chiếu: " + now
+        }
         numLabel.text = String(format: "%02d", c.num)
         titleLabel.text = c.name
         let fav = favorites.contains(c.key)
@@ -523,6 +537,19 @@ final class PlayerView: UIView, UIGestureRecognizerDelegate {
         logoView.image = nil
         logoView.isHidden = true
         loadLogo(c)
+    }
+
+    /// Lịch phát sóng của kênh đang xem (do giao diện gửi sang).
+    func setEpg(key: String, now: String, time: String, next: String) {
+        epgKey = key
+        epgNow = now
+        epgTime = time
+        epgNext = next
+        guard current?.key == key else { return }
+        updateInfo()
+        var info = MPNowPlayingInfoCenter.default().nowPlayingInfo ?? [:]
+        info[MPMediaItemPropertyArtist] = now.isEmpty ? "Bờm TV · Trực tiếp" : "Đang chiếu: " + now
+        MPNowPlayingInfoCenter.default().nowPlayingInfo = info
     }
 
     private func loadLogo(_ c: Channel) {

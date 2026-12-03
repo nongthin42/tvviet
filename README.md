@@ -88,3 +88,16 @@ Mỗi lần thư mục `ios/` thay đổi, GitHub (máy Mac của GitHub Actions
 6. Với iOS 16 trở lên: vào **Cài đặt → Quyền riêng tư & Bảo mật → Chế độ nhà phát triển**, bật lên rồi khởi động lại máy.
 
 Khi dùng Apple ID miễn phí, app chạy được **7 ngày**, sau đó phải cài lại bằng Sideloadly. Nếu dùng **AltStore** (altstore.io), app tự gia hạn khi máy tính bật AltServer và cùng mạng Wi-Fi với iPhone.
+
+## Lịch phát sóng (EPG)
+
+Cả bản iPhone và bản tivi đều hiện **"Đang chiếu" / "Tiếp theo"**:
+- trên thẻ kênh, kèm thanh tiến độ của chương trình đang chiếu;
+- ở khung giới thiệu kênh (bản tivi);
+- trong trình phát;
+- ở khung **Lịch phát sóng** của kênh đang xem (bản iPhone).
+
+**Nguồn lịch:**
+- **Mặc định:** file `vn.json` trên nhánh `epg` của repository này. File này do workflow `Cập nhật lịch phát sóng` tạo, chạy bộ lấy lịch chính thức của iptv-org/epg (nguồn xem.kplus.vn) mỗi ngày một lần. Khi máy chủ nguồn từ chối hoặc giới hạn truy cập, workflow giữ nguyên bản cũ.
+- **Nguồn khác:** dán link lịch dạng **XMLTV (.xml)** hoặc JSON vào **Cài đặt → Lịch phát sóng (EPG)**. Chỉ dùng nguồn bạn có quyền sử dụng.
+- **Tự động:** nếu danh sách M3U có sẵn link lịch (`x-tvg-url`), app tự dùng khi chưa có lịch khác.

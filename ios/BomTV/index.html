@@ -288,6 +288,13 @@ body.mini{padding-bottom:calc(84px + 72px + var(--sab))}
      <div class="btns"><button class="btn pri" id="save"><span data-i="refresh"></span>Lưu &amp; cập nhật</button><button class="btn" id="reset">Mặc định</button></div></div>
    </div></div>
    <p class="note">Khi nguồn đổi link, dán link mới vào đây rồi chọn “Lưu &amp; cập nhật”.</p>
+   <p class="gh">LỊCH PHÁT SÓNG (EPG)</p>
+   <div class="wrap"><div class="group">
+    <div class="field"><input type="url" id="eurl" inputmode="url" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Link lịch phát sóng (XMLTV .xml hoặc JSON)" aria-label="Link lịch phát sóng">
+     <div class="btns"><button class="btn pri" id="esave"><span data-i="refresh"></span>Lưu &amp; tải lịch</button><button class="btn" id="ereset">Mặc định</button></div>
+     <span id="estat" style="font-size:13.5px;color:var(--sub)">Chưa có dữ liệu lịch phát sóng.</span></div>
+   </div></div>
+   <p class="note">Hỗ trợ lịch dạng XMLTV (.xml) hoặc JSON của Bờm TV. Nếu danh sách M3U có sẵn link lịch (x-tvg-url), app tự dùng khi chưa có lịch khác.</p>
    <p class="gh">HIỂN THỊ &amp; PHÁT</p>
    <div class="wrap"><div class="group">
     <div class="kv"><label for="geo">Ẩn kênh giới hạn khu vực</label><input type="checkbox" class="sw" id="geo"></div>
@@ -383,6 +390,7 @@ function parseM3U(t){
  var out=[],cur=null,lines=String(t).split(/\r?\n/);
  for(var i=0;i<lines.length;i++){
   var l=lines[i].trim();if(!l)continue;
+  if(/^#EXTM3U/i.test(l)){var tu=l.match(/(?:x-tvg-url|url-tvg)="([^"]+)"/i);if(tu)m3uEpg=tu[1].split(',')[0].trim();continue}
   if(/^#EXTINF/i.test(l)){var ci=commaIdx(l);cur={a:{},raw:ci<0?'':l.slice(ci+1).trim()};(ci<0?l:l.slice(0,ci)).replace(/([\w-]+)="([^"]*)"/g,function(m,k,v){cur.a[k.toLowerCase()]=v})}
   else if(l[0]==='#')continue;
   else if(cur&&/^(https?|rtmp|rtsp):/i.test(l)){out.push(build(cur,l));cur=null}
@@ -438,7 +446,7 @@ function match(c,f){return f==='all'||(f.indexOf('p:')===0?c.prov===f.slice(2):c
 function hit(c,q){return !q||norm(c.name+' '+c.cats.join(' ')+' '+prov(c.prov).l+' '+(c.cc?ccName(c.cc):'')+' '+c.num).indexOf(q)>=0}
 
 /* ---------- Lịch phát sóng (EPG) ---------- */
-var EPG_URL='https://raw.githubusercontent.com/nongthin42/tvviet/epg/vn.json',epg=S.get('epg',null),schedAll=false;
+var EPG_URL='https://raw.githubusercontent.com/nongthin42/tvviet/epg/vn.json',epg=S.get('epg',null),schedAll=false,m3uEpg='';
 function ek(s){return norm(s).replace(/[^a-z0-9+]/g,'').replace(/(fhd|hd|sd)$/,'')}
 function progs(c){if(!epg||!epg.ch||!c)return null;var ks=[ek(c.name)];if(c.id)ks.push(ek(String(c.id).split('.')[0]));for(var i=0;i<ks.length;i++){var p=epg.ch[ks[i]];if(p&&p.length)return p}return null}
 function nowNext(c){var p=progs(c);if(!p)return null;var m=Date.now()/60000,now=null,next=null;for(var i=0;i<p.length;i++){if(p[i][0]<=m&&p[i][1]>m){now=p[i];next=p[i+1]||null;break}if(p[i][0]>m){next=p[i];break}}return now||next?{now:now,next:next}:null}
@@ -446,7 +454,27 @@ function hm(min){var d=new Date(min*60000);return pad(d.getHours())+':'+pad(d.ge
 function pct(x){var m=Date.now()/60000;return Math.max(0,Math.min(100,(m-x[0])/(x[1]-x[0])*100))}
 function epgLine(c){var nn=nowNext(c);if(!nn)return '';return nn.now?'<i>▶</i> '+esc(nn.now[2]):'Tiếp theo '+hm(nn.next[0])+' · '+esc(nn.next[2])}
 function epgText(c){var nn=nowNext(c);if(!nn)return null;return {now:nn.now?nn.now[2]:'',nowTime:nn.now?hm(nn.now[0])+'–'+hm(nn.now[1]):'',next:nn.next?hm(nn.next[0])+' · '+nn.next[2]:''}}
-function loadEpg(){getText(EPG_URL+'?t='+Math.floor(Date.now()/600000)).then(function(t){var j=JSON.parse(t);if(j&&j.ch){epg=j;S.set('epg',j);renderAll();sendEpg()}}).catch(function(){})}
+function xt(v){var m=/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)\s*([+-]\d{4})?/.exec(v||'');if(!m)return 0;var t=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6]);if(m[7]){var sg=m[7][0]==='-'?-1:1;t-=sg*(+m[7].slice(1,3)*60+ +m[7].slice(3))*60000}return Math.floor(t/60000)}
+function parseXmltv(t){
+ var d=new DOMParser().parseFromString(t,'text/xml'),names={},map={},ch={},m=Date.now()/60000,lo=m-180,hi=m+2400;
+ if(d.getElementsByTagName('parsererror').length)throw new Error('File lịch không đúng định dạng XMLTV');
+ [].forEach.call(d.getElementsByTagName('channel'),function(c){var id=c.getAttribute('id');names[id]=[id].concat([].map.call(c.getElementsByTagName('display-name'),function(x){return x.textContent}))});
+ [].forEach.call(d.getElementsByTagName('programme'),function(p){var a=xt(p.getAttribute('start')),b=xt(p.getAttribute('stop'));if(!a||!b||b<lo||a>hi)return;var tt=p.getElementsByTagName('title')[0];if(!tt||!tt.textContent.trim())return;var id=p.getAttribute('channel');(map[id]=map[id]||[]).push([a,b,tt.textContent.trim()])});
+ Object.keys(map).forEach(function(id){var l=map[id].sort(function(x,y){return x[0]-y[0]});(names[id]||[id]).forEach(function(n){var k=ek(String(n).split('.')[0]);if(k&&!ch[k])ch[k]=l})});
+ return {v:1,generated:Math.floor(Date.now()/1000),ch:ch};
+}
+function epgCount(){if(!epg||!epg.ch)return 0;var n=0;st.all.forEach(function(c){if(progs(c))n++});return n}
+function epgStat(){var n=epgCount();$('estat').textContent=n?'Đã có lịch cho '+n+' kênh · tải lúc '+fmt((epg.loaded||epg.generated)*1000):'Chưa có dữ liệu lịch phát sóng cho các kênh hiện có.'}
+function loadEpg(manual){
+ var url=S.get('epgUrl','')||EPG_URL;
+ function use(t){var j=/^\s*[{\[]/.test(t)?JSON.parse(t):parseXmltv(t);if(!j||!j.ch)throw new Error('Không đọc được lịch');
+  if(st.all.length){var keep={};st.all.forEach(function(c){keep[ek(c.name)]=1;if(c.id)keep[ek(String(c.id).split('.')[0])]=1});Object.keys(j.ch).forEach(function(k){if(!keep[k])delete j.ch[k]})}
+  j.loaded=Math.floor(Date.now()/1000);return j}
+ return getText(url+(url.indexOf('?')<0?'?t=':'&t=')+Math.floor(Date.now()/600000)).then(use).then(function(j){
+  if(!Object.keys(j.ch).length&&!S.get('epgUrl','')&&m3uEpg&&!/\.gz(\?|$)/i.test(m3uEpg))return getText(m3uEpg).then(use);return j}).then(function(j){
+  epg=j;S.set('epg',j);renderAll();sendEpg();epgStat();if(manual)toast(epgCount()?'Đã tải lịch cho '+epgCount()+' kênh':'Nguồn này chưa có lịch cho các kênh hiện có');
+ }).catch(function(e){epgStat();if(manual)toast('Không tải được lịch: '+errMsg(e))});
+}
 function refreshEpg(){[].forEach.call(document.querySelectorAll('[data-epg]'),function(el){var c=byKey(el.getAttribute('data-epg'));if(!c)return;var nn=nowNext(c);var line=el.querySelector('small');if(line&&nn)line.innerHTML=epgLine(c);var bar=el.querySelector('.ep');if(bar)bar.style.width=nn&&nn.now?pct(nn.now)+'%':'0'});if(st.cur)renderSched();sendEpg()}
 var lastEpgSent='';
 function sendEpg(){if(!NAT||!st.cur)return;var e=epgText(st.cur)||{now:'',nowTime:'',next:''},sig=st.cur.key+'|'+e.now+'|'+e.next;if(sig===lastEpgSent)return;lastEpgSent=sig;NAT.postMessage({action:'epg',key:st.cur.key,now:e.now,nowTime:e.nowTime,next:e.next}).catch(function(){})}
@@ -509,6 +537,7 @@ function renderFav(){
 }
 function fmt(t){var d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())+' · '+pad(d.getDate())+'/'+pad(d.getMonth()+1)}
 function renderInfo(){
+ try{epgStat()}catch(e){}
  var ni=vis().filter(function(c){return c.prov==='intl'}).length;
  $('iCount').textContent=st.all.length?(vis().length-ni)+' kênh VN'+(ni?' + '+ni+' thể thao QT':''):'—';
  $('iAt').textContent=st.at?fmt(st.at):'—';
@@ -655,7 +684,9 @@ $('watch').addEventListener('click',function(e){if(isMini()&&!e.target.closest('
  g.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
 })();
 var okUrl=function(u){return /^https?:\/\/\S+$/i.test(u)};
-$('url').value=S.get('url',DEF);
+$('url').value=S.get('url',DEF);$('eurl').value=S.get('epgUrl','');
+$('esave').onclick=function(){var u=$('eurl').value.trim();if(u&&!okUrl(u))return toast('Link không hợp lệ — cần bắt đầu bằng http:// hoặc https://');S.set('epgUrl',u);loadEpg(true)};
+$('ereset').onclick=function(){$('eurl').value='';S.set('epgUrl','');loadEpg(true)};
 $('save').onclick=function(){var u=$('url').value.trim();if(!okUrl(u))return toast('Link không hợp lệ — cần bắt đầu bằng http:// hoặc https://');S.set('url',u);load(true)};
 $('reset').onclick=function(){$('url').value=DEF;S.set('url',DEF);load(true)};
 $('sadd').onclick=function(){var u=$('surl').value.trim(),n=$('sname').value.trim();if(!okUrl(u))return toast('Link không hợp lệ — cần bắt đầu bằng http:// hoặc https://');var a=sportSrcs();if(a.some(function(x){return x.u===u}))return toast('Nguồn này đã có trong danh sách');a.push({n:n||u.replace(/^https?:\/\//,'').split('/')[0],u:u,on:true});S.set('sports',a);$('surl').value='';$('sname').value='';renderInfo();load(true)};

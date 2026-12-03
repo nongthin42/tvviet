@@ -7,6 +7,7 @@ struct Channel {
     let sub: String
     let logo: String
     let num: Int
+    let epgNow: String
 
     init?(_ d: [String: Any]) {
         guard let k = d["k"] as? String, let u = d["u"] as? String else { return nil }
@@ -16,6 +17,7 @@ struct Channel {
         sub = d["g"] as? String ?? ""
         logo = d["logo"] as? String ?? ""
         num = (d["num"] as? NSNumber)?.intValue ?? 0
+        epgNow = d["e"] as? String ?? ""
     }
 
     var initials: String {

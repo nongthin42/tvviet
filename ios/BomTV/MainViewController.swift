@@ -230,6 +230,13 @@ final class MainViewController: UIViewController, WKScriptMessageHandlerWithRepl
             }
             replyHandler(true, nil)
 
+        case "epg":
+            playerView.setEpg(key: body["key"] as? String ?? "",
+                              now: body["now"] as? String ?? "",
+                              time: body["nowTime"] as? String ?? "",
+                              next: body["next"] as? String ?? "")
+            replyHandler(true, nil)
+
         case "favs":
             playerView.favorites = Set(body["favs"] as? [String] ?? [])
             replyHandler(true, nil)
