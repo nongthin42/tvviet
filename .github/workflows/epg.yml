@@ -41,7 +41,10 @@ jobs:
 
       - name: Tải lịch phát sóng (2 ngày)
         working-directory: epg-src
-        run: npm run grab --- --channels=vn.channels.xml --output=../guide.xml --days=2 --maxConnections=4 --timeout=20000 || true
+        run: |
+          npm run grab --- --channels=vn.channels.xml --output=../guide.xml --days=2 --maxConnections=4 --timeout=20000 > ../grab.log 2>&1 || true
+          grep -v "^$" ../grab.log | tail -n 12 | sed 's/[^[:print:]]//g' | cut -c1-240 | while read -r l; do echo "::notice::grab: $l"; done
+          ls -l ../guide.xml || true
 
       - name: Chuyển sang JSON cho ứng dụng
         run: python3 tools/epg_build.py json guide.xml out/vn.json
