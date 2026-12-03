@@ -1,0 +1,57 @@
+name: Cập nhật lịch phát sóng
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/epg_build.py'
+      - '.github/workflows/epg.yml'
+
+permissions:
+  contents: write
+
+concurrency: epg
+
+jobs:
+  epg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Lấy bộ công cụ EPG của iptv-org
+        uses: actions/checkout@v5
+        with:
+          repository: iptv-org/epg
+          path: epg-src
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Cài công cụ
+        working-directory: epg-src
+        run: npm ci --no-audit --no-fund
+
+      - name: Chuẩn bị danh sách kênh
+        run: python3 tools/epg_build.py channels epg-src/sites/xem.kplus.vn/xem.kplus.vn.channels.xml epg-src/vn.channels.xml
+
+      - name: Tải lịch phát sóng (2 ngày)
+        working-directory: epg-src
+        run: npm run grab --- --channels=vn.channels.xml --output=../guide.xml --days=2 --maxConnections=4 --timeout=20000 || true
+
+      - name: Chuyển sang JSON cho ứng dụng
+        run: python3 tools/epg_build.py json guide.xml out/vn.json
+
+      - name: Đăng lên nhánh epg
+        run: |
+          cd out
+          git init -q -b epg
+          git config user.name "Bom TV EPG"
+          git config user.email "actions@users.noreply.github.com"
+          git add vn.json
+          git commit -q -m "Lịch phát sóng $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" epg
