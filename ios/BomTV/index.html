@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0C10">
-<meta name="bom-web-version" content="8">
+<meta name="bom-web-version" content="9">
 <meta name="bom-native-min" content="4">
 <meta name="author" content="dRagon studio">
 <title>Bờm TV</title>
@@ -248,7 +248,13 @@ body.mini{padding-bottom:calc(84px + 72px + var(--sab))}
 .ckeys .c1 i{background:#FF453A}.ckeys .c2 i{background:#34C759}.ckeys .c3 i{background:#FFD60A}.ckeys .c4 i{background:#0A84FF}
 .ckeys button.on{background:#343947;color:#fff}
 .rc .brand{text-align:center;font-size:11px;color:#5D6577;margin-top:12px;letter-spacing:.04em}.rc .brand b{color:#34C759}
-@media (max-width:360px){.dpad{transform:scale(.9);margin:-8px auto -10px}}
+.rc .ckeys{margin-top:16px}
+/* Tab Điều khiển: cố định dưới cửa sổ xem tivi, không cuộn */
+body.ctl{overflow:hidden;overscroll-behavior:none}
+body.ctl #pg-ctl.on{position:fixed;left:0;right:0;top:calc(var(--ptop,0px) + 56px + var(--sat) * var(--hdk,1));bottom:calc(64px + var(--sab) + var(--pbot,0px));display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;touch-action:manipulation}
+body.ctl.pex .hd{display:none}
+body.ctl.pex #pg-ctl.on{top:var(--ptop,0px)}
+body.ctl #pg-ctl .rc{margin:0;width:min(340px,calc(100vw - 32px));transform-origin:center center}
 
 .toast{position:fixed;left:50%;bottom:calc(92px + var(--pbot,0px) + var(--sab));z-index:60;transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:.25s;background:rgba(244,245,248,.97);color:#0B0C10;font-size:14px;font-weight:600;padding:10px 16px;border-radius:14px;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -346,38 +352,13 @@ body.mini{padding-bottom:calc(84px + 72px + var(--sab))}
  <div class="page wrap" id="pg-fav"><div id="favs" style="padding-top:8px"></div></div>
  <div class="page wrap" id="pg-ctl">
   <div class="rc" id="rc">
-   <div class="lcd" id="rcLcd"></div>
-   <div class="rrow r4">
-    <button class="rb pwr" data-rc="power" aria-label="Nguồn"><span data-i="power"></span></button>
-    <button class="rb" data-rc="mute" aria-label="Tắt tiếng"><span data-i="mute"></span><small>Tắt tiếng</small></button>
-    <button class="rb" data-rc="info" aria-label="Thông tin"><span data-i="info"></span><small>Thông tin</small></button>
-    <button class="rb" data-rc="list" aria-label="Danh sách kênh"><span data-i="list"></span><small>Kênh</small></button>
-   </div>
+   <div class="lcd" id="rcLcd" hidden></div>
    <div class="dpad">
     <button class="dp up" data-rc="next" aria-label="Kênh tiếp"><span data-i="up"></span><small>CH+</small></button>
     <button class="dp lf" data-rc="volDown" aria-label="Giảm âm lượng"><span data-i="left"></span><small>VOL−</small></button>
     <button class="dp ok" data-rc="ok" aria-label="OK" id="rcOk">OK</button>
     <button class="dp rt" data-rc="volUp" aria-label="Tăng âm lượng"><span data-i="right"></span><small>VOL+</small></button>
     <button class="dp dn" data-rc="prev" aria-label="Kênh trước"><span data-i="down"></span><small>CH−</small></button>
-   </div>
-   <div class="rrow r3">
-    <button class="rb" data-rc="recall" aria-label="Kênh vừa xem"><span data-i="recall"></span><small>Quay lại</small></button>
-    <button class="rb" data-rc="home" aria-label="Trang chủ"><span data-i="home"></span><small>Trang chủ</small></button>
-    <button class="rb" data-rc="fav" aria-label="Yêu thích" id="rcFav"><span data-i="star"></span><small>Yêu thích</small></button>
-   </div>
-   <div class="rock">
-    <div class="rk"><button data-rc="volUp" aria-label="Tăng âm lượng">+</button><span>VOL</span><button data-rc="volDown" aria-label="Giảm âm lượng">−</button></div>
-    <div class="rmid">
-     <button class="rb sm" data-rc="playPause" aria-label="Phát hoặc tạm dừng" id="rcPP"><span data-i="pausef"></span></button>
-     <button class="rb sm" data-rc="mode" aria-label="Thu nhỏ hoặc mở rộng" id="rcMode"><span data-i="mini"></span></button>
-    </div>
-    <div class="rk"><button data-rc="next" aria-label="Kênh tiếp"><span data-i="chup"></span></button><span>CH</span><button data-rc="prev" aria-label="Kênh trước"><span data-i="chdn"></span></button></div>
-   </div>
-   <div class="num">
-    <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button>
-    <button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button>
-    <button data-n="7">7</button><button data-n="8">8</button><button data-n="9">9</button>
-    <button data-n="del" aria-label="Xóa số"><span data-i="back"></span></button><button data-n="0">0</button><button data-n="go" class="go" aria-label="Chuyển kênh"><span data-i="check"></span></button>
    </div>
    <div class="ckeys">
     <button data-rc="zoom" class="c1" id="rcZoom"><i></i>Thu phóng</button>
@@ -637,11 +618,14 @@ function renderRemote(){
  var zm=$('rcZoom');if(zm)zm.classList.toggle('on',!!rs.zoom);
  var sl=$('rcSleep');if(sl)sl.classList.toggle('on',!!rs.sleep);
 }
-function rcStart(c){if(!c)return;play(c);if(NAT)setTimeout(function(){if(st.tab==='ctl')ctl('mini')},700)}
+function rcStart(c){if(!c)return;play(c);if(NAT)setTimeout(function(){if(st.tab==='ctl')ctl('expand')},700)}
+function fitRemote(){var p=$('pg-ctl'),r=$('rc');if(!p||!r||st.tab!=='ctl')return;r.style.transform='';var k=Math.min(1,(p.clientHeight-16)/r.offsetHeight,(p.clientWidth-16)/r.offsetWidth);r.style.transform=k<1?'scale('+k.toFixed(3)+')':''}
+window.addEventListener('resize',function(){setTimeout(fitRemote,60)});
+document.addEventListener('touchmove',function(e){if(st.tab==='ctl')e.preventDefault()},{passive:false});
 function rcGo(){clearTimeout(rcT);var n=parseInt(rcBuf,10),c=chByNum(n);rcBuf='';if(c)rcStart(c);else if(!isNaN(n))toast('Không có kênh số '+n);renderRemote()}
-function needOn(){if(st.cur&&(rs.active||!NAT))return true;toast('Chưa mở kênh nào — bấm nút nguồn để bật');return false}
+function needOn(){if(st.cur&&(rs.active||!NAT))return true;toast('Chưa mở kênh nào — bấm OK để bật');return false}
 function rcCmd(k){
- if(k==='ok'){if(rcBuf){rcGo();return}if(!needOn())return;ctl('playPause');return}
+ if(k==='ok'){if(rcBuf){rcGo();return}if(!(st.cur&&(rs.active||!NAT))){var c0=byKey(S.get('last',''))||vis()[0];if(c0)rcStart(c0);else toast('Chưa có danh sách kênh');return}ctl('playPause');return}
  if(rcBuf&&k!=='list'){rcBuf='';clearTimeout(rcT)}
  switch(k){
   case 'power':
@@ -671,7 +655,8 @@ $('rc').addEventListener('click',function(e){
  if(rcBuf)rcT=setTimeout(rcGo,rcBuf.length>=Math.max(3,String(st.all.length).length)?700:2200);
 });
 function rcEnter(){
- if(NAT)ctl('state').then(function(r){if(r&&r.active&&r.mode!=='mini')ctl('mini')});
+ if(NAT)ctl('state').then(function(r){if(r&&r.active&&r.mode==='mini')ctl('expand')});
+ setTimeout(fitRemote,30);setTimeout(fitRemote,500);
  renderRemote();clearInterval(rcPoll);rcPoll=setInterval(function(){if(st.tab==='ctl'&&!document.hidden&&NAT)ctl('state')},2000);
 }
 
@@ -739,6 +724,7 @@ function renderAll(){renderHome();renderList();renderSport();renderFav();renderI
 var TITLES={home:'Bờm TV',list:'Tất cả kênh',sport:'Thể thao',fav:'Yêu thích',ctl:'Điều khiển',set:'Cài đặt'},scrollMem={};
 function show(t){
  if(t==='fav')renderFav();
+ document.body.classList.toggle('ctl',t==='ctl');
  if(t==='ctl')rcEnter();else clearInterval(rcPoll);
  scrollMem[st.tab]=window.scrollY;st.tab=t;S.set('tab',t);
  [].forEach.call(document.querySelectorAll('.page'),function(p){p.classList.toggle('on',p.id==='pg-'+t)});
@@ -907,7 +893,7 @@ function load(manual){
 
 /* ---------- Trình phát gốc iOS gọi về ---------- */
 window.bomNative={
- insets:function(top,bottom){var r=document.documentElement.style;r.setProperty('--ptop',top+'px');r.setProperty('--pbot',bottom+'px');r.setProperty('--hdk',top>0?'0':'1')},
+ insets:function(top,bottom){var r=document.documentElement.style;r.setProperty('--ptop',top+'px');r.setProperty('--pbot',bottom+'px');r.setProperty('--hdk',top>0?'0':'1');document.body.classList.toggle('pex',top>0);setTimeout(fitRemote,60)},
  channel:function(key){var c=byKey(key);if(!c)return;st.cur=c;schedAll=false;lastEpgSent='';setTimeout(sendEpg,50);st.recent=[c.key].concat(st.recent.filter(function(k){return k!==c.key})).slice(0,20);S.set('recent',st.recent);S.set('last',c.key);renderAll()},
  fav:function(key,on){var i=st.fav.indexOf(key);if(on&&i<0)st.fav.push(key);if(!on&&i>=0)st.fav.splice(i,1);S.set('fav',st.fav);renderAll()},
  closed:function(){st.cur=null;rs.active=false;renderAll()}
