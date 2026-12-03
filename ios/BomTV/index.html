@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0C10">
-<meta name="bom-web-version" content="5">
+<meta name="bom-web-version" content="6">
 <meta name="bom-native-min" content="2">
 <meta name="author" content="dRagon studio">
 <title>Bờm TV</title>
@@ -220,6 +220,28 @@ body.mini{padding-bottom:calc(84px + 72px + var(--sab))}
 .sheet h3{margin:10px 0 4px;font-size:19px}
 .sheet p{margin:0 0 16px;color:var(--sub);font-size:14.5px}
 .sheet .btn{width:100%;height:48px;margin-top:8px;font-size:16px}
+.ctrl{margin:10px 0 14px;padding:14px;border-radius:18px;background:linear-gradient(160deg,#1C1F27,#14161C);border:.5px solid var(--line)}
+.ctrl .now{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ctrl .now .n{flex:none;min-width:44px;height:30px;padding:0 8px;border-radius:9px;background:var(--acc);color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.ctrl .now b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctrl .now small{display:block;font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.cbtn{height:58px;border-radius:14px;background:#262A35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12.5px;font-weight:700;color:#DDE1EA}
+.cbtn svg{width:22px;height:22px}
+.cbtn:active{background:#323746;transform:scale(.97)}
+.cbtn.mid{background:var(--acc);color:#fff}
+.near{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px -14px 0;padding:0 14px 2px}
+.near::-webkit-scrollbar{display:none}
+.nch{flex:none;display:flex;align-items:center;gap:7px;height:38px;padding:0 12px 0 6px;border-radius:19px;background:#22252F;font-size:13.5px;font-weight:600;color:#C9CED9;white-space:nowrap;max-width:190px}
+.nch i{font-style:normal;min-width:28px;height:26px;padding:0 5px;border-radius:13px;background:#323746;color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.nch span{overflow:hidden;text-overflow:ellipsis}
+.nch.on{background:#fff;color:#0B0C10}.nch.on i{background:var(--acc)}
+.kp .disp{height:64px;margin:6px 0 12px;border-radius:14px;background:#0F1116;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.kp .disp small{font-size:14px;letter-spacing:0;font-weight:600;color:var(--sub);margin-left:10px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kp .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kp .k{height:56px;border-radius:14px;background:#262A35;font-size:24px;font-weight:700;color:#fff}
+.kp .k:active{background:#3A3F4E}
+.kp .k.ok{background:var(--acc);font-size:17px}.kp .k.del{font-size:16px;color:#C9CED9}
 .credit{text-align:center;color:#6B7282;font-size:12.5px;margin:18px 0 24px}
 .credit b{color:#C9CED9}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -260,6 +282,7 @@ body.mini{padding-bottom:calc(84px + 72px + var(--sab))}
 <!-- NỘI DUNG -->
 <main>
  <div class="page wrap" id="pg-home">
+  <div id="ctrlTop"></div>
   <p class="hello" id="hello"></p>
   <div class="search"><span data-i="search"></span><input type="search" id="q0" placeholder="Tìm kênh: VTV3, thể thao, Vĩnh Long…" autocomplete="off" enterkeyhint="search"><div class="drop" id="q0d"></div></div>
   <div class="chips" id="quick"></div>
@@ -339,12 +362,15 @@ body.mini{padding-bottom:calc(84px + 72px + var(--sab))}
  <button class="tab" data-tab="set"><span data-i="gear"></span>Cài đặt</button>
 </nav>
 <div class="toast" id="toast"></div>
+<div class="sheet" id="kpad"><div class="box kp"><h3>Chọn số kênh</h3><div class="disp" id="kpD"></div>
+ <div class="keys"><button class="k" data-kp="1">1</button><button class="k" data-kp="2">2</button><button class="k" data-kp="3">3</button><button class="k" data-kp="4">4</button><button class="k" data-kp="5">5</button><button class="k" data-kp="6">6</button><button class="k" data-kp="7">7</button><button class="k" data-kp="8">8</button><button class="k" data-kp="9">9</button><button class="k del" data-kp="del">Xóa</button><button class="k" data-kp="0">0</button><button class="k ok" data-kp="ok">Xem</button></div>
+ <button class="btn" id="kpNo" style="width:100%;height:46px;margin-top:10px">Đóng</button></div></div>
 <div class="sheet" id="sheet"><div class="box"><img id="shImg" alt=""><h3 id="shT"></h3><p id="shM"></p><button class="btn pri" id="shOk"></button><button class="btn" id="shNo">Để sau</button></div></div>
 
 <script>
 (function(){
 var DEF='https://iptv-org.github.io/iptv/countries/vn.m3u',SPORT_DEF='https://iptv-org.github.io/iptv/categories/sports.m3u',REPO='nongthin42/tvviet';
-var WEBV=5;
+var WEBV=6;
 var NAT=window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.native?webkit.messageHandlers.native:null;
 var ICONS={
  home:'<path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/>',
@@ -490,19 +516,38 @@ function renderSched(){var el=$('schedSec');if(el&&st.cur){var t=document.create
 
 /* ---------- Vẽ trang ---------- */
 function greet(){var h=new Date().getHours();return h<11?'Chào buổi sáng':h<13?'Chào buổi trưa':h<18?'Chào buổi chiều':'Chào buổi tối'}
+/* ---------- Điều khiển kênh ---------- */
+function qIndex(){var q=st.queue.length?st.queue:vis();for(var i=0;i<q.length;i++)if(st.cur&&q[i].key===st.cur.key)return i;return -1}
+function stepCh(d){var q=st.queue.length?st.queue:vis();if(!q.length||!st.cur)return;var i=qIndex();play(q[(i+d+q.length)%q.length])}
+function ctrlHTML(){
+ var c=st.cur;if(!c)return '';var q=st.queue.length?st.queue:vis(),i=qIndex(),nn=nowNext(c),near='';
+ var a=Math.max(0,i-8),b=Math.min(q.length,i+12);
+ for(var j=a;j<b;j++){var x=q[j];near+='<button class="nch'+(j===i?' on':'')+'" data-k="'+esc(x.key)+'"><i>'+pad(x.num)+'</i><span>'+esc(x.name)+'</span></button>'}
+ return '<section class="ctrl" id="ctrl"><div class="now"><span class="n">'+pad(c.num)+'</span><div style="min-width:0;flex:1"><b>'+esc(c.name)+'</b><small>'+(nn&&nn.now?'Đang chiếu: '+esc(nn.now[2]):esc(subOf(c)))+'</small></div></div>'+
+  '<div class="cbtns"><button class="cbtn" data-step="-1">'+ic('prev')+'Kênh trước</button><button class="cbtn mid" data-keypad>'+ic('grid')+'Số kênh</button><button class="cbtn" data-step="1">'+ic('next')+'Kênh sau</button></div>'+
+  '<div class="near" id="near">'+near+'</div></section>';
+}
+function scrollNear(){var n=$('near');if(!n)return;var on=n.querySelector('.on');if(on)n.scrollLeft=on.offsetLeft-n.clientWidth/2+on.offsetWidth/2}
+var kpBuf='',kpT;
+function kpShow(){var c=null,n=parseInt(kpBuf,10);st.all.forEach(function(x){if(x.num===n)c=x});$('kpD').innerHTML=(kpBuf||'<span style="color:#5D6577">_ _ _</span>')+(kpBuf?'<small>'+(c?esc(c.name):'Không có kênh này')+'</small>':'')}
+function kpGo(){var n=parseInt(kpBuf,10),c=null;st.all.forEach(function(x){if(x.num===n)c=x});kpBuf='';$('kpad').classList.remove('on');if(c)play(c);else if(!isNaN(n))toast('Không có kênh số '+n)}
+$('kpad').addEventListener('click',function(e){var k=e.target.closest('[data-kp]');if(e.target.id==='kpad'||e.target.id==='kpNo'){$('kpad').classList.remove('on');return}if(!k)return;var v=k.getAttribute('data-kp');clearTimeout(kpT);
+ if(v==='del')kpBuf=kpBuf.slice(0,-1);else if(v==='ok'){kpGo();return}else if(kpBuf.length<4)kpBuf+=v;kpShow();if(kpBuf.length>=Math.max(3,String(st.all.length).length))kpT=setTimeout(kpGo,900)});
+
 function renderHome(){
  var v=vn();
  $('hello').textContent=greet()+(st.all.length?' — '+vis().length+' kênh đang phát sóng':'');
  var qk=[['p:vtv','VTV'],['p:htv','HTV'],['go:sport','Thể thao'],['c:Tin tức','Tin tức'],['c:Thiếu nhi','Thiếu nhi'],['c:Phim','Phim'],['p:loc','Địa phương']].filter(function(x){return x[0]==='go:sport'||v.some(function(c){return match(c,x[0])})});
  $('quick').innerHTML=qk.map(function(x){return '<button class="chip" data-more="'+esc(x[0])+'">'+esc(x[1])+'</button>'}).join('');
  if(!st.all.length){$('home').innerHTML=loadErr?errBox():skel();return}
+ $('ctrlTop').innerHTML=st.cur?ctrlHTML():'';$('hello').style.display=st.cur?'none':'';
  var h=st.cur?schedHTML(st.cur):'',rec=st.recent.map(byKey).filter(function(c){return c&&!(st.geo&&c.geo)}),fv=st.fav.map(byKey).filter(Boolean);
  if(rec.length)h+=rail('recent','Xem gần đây','',rec);
  if(fv.length)h+=rail('fav','Kênh yêu thích','',fv,'go:fav');
  PROV.forEach(function(p){if(p.k==='intl')return;var r=v.filter(function(c){return c.prov===p.k});if(r.length)h+=rail('p:'+p.k,p.k==='loc'?'Đài địa phương':p.k==='nat'?'Kênh quốc gia':'Kênh '+p.l,p.t+' · '+r.length+' kênh',r,r.length>4?'p:'+p.k:'')});
  var it=vis().filter(function(c){return c.prov==='intl'});if(it.length)h+=rail('intl','Thể thao quốc tế',it.length+' kênh · bóng đá, tennis, đua xe…',it,'go:sport');
  ['Tin tức','Thiếu nhi','Phim'].forEach(function(cat){var r=v.filter(function(c){return c.cats.indexOf(cat)>=0});if(r.length>1)h+=rail('c:'+cat,cat,r.length+' kênh',r,'c:'+cat)});
- $('home').innerHTML=h;
+ $('home').innerHTML=h;scrollNear();
 }
 function renderList(){
  var v=vn(),d=[{k:'all',l:'Tất cả',n:v.length}];
@@ -627,7 +672,9 @@ document.addEventListener('touchmove',function(e){var t=e.touches[0];if(Math.abs
 document.addEventListener('touchend',function(){clearTimeout(lpT)});
 document.addEventListener('contextmenu',function(e){if(e.target.closest('.card'))e.preventDefault()});
 document.addEventListener('click',function(e){
- var t=e.target.closest('[data-fav],[data-k],[data-tab],[data-go],[data-more],[data-chip],[data-schip],[data-reload],[data-sportmore],[data-srcset],[data-sdel],[data-schedall]');if(!t)return;
+ var t=e.target.closest('[data-fav],[data-k],[data-tab],[data-go],[data-more],[data-chip],[data-schip],[data-reload],[data-sportmore],[data-srcset],[data-sdel],[data-schedall],[data-step],[data-keypad]');if(!t)return;
+ if(t.hasAttribute('data-step')){stepCh(+t.getAttribute('data-step'));return}
+ if(t.hasAttribute('data-keypad')){kpBuf='';kpShow();$('kpad').classList.add('on');return}
  if(t.hasAttribute('data-schedall')){schedAll=true;renderSched();return}
  if(t.hasAttribute('data-srcset')){showSeg('sport');scrollMem.set=0;show('set');return}
  if(t.hasAttribute('data-sdel')){var a=sportSrcs(),i=+t.getAttribute('data-sdel');if(t.getAttribute('data-armed')){a.splice(i,1);S.set('sports',a);renderInfo();load(true)}else{t.setAttribute('data-armed','1');toast('Chạm thùng rác lần nữa để xóa nguồn');setTimeout(function(){t.removeAttribute('data-armed')},3000)}return}
