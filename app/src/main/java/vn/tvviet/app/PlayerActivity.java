@@ -15,8 +15,11 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.widget.AdapterView;
+import android.widget.BaseAdapter;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
@@ -45,7 +48,8 @@ import java.util.Map;
 /**
  * Trình phát toàn màn hình bằng ExoPlayer.
  * ▲/CH+ : kênh kế tiếp · ▼/CH- : kênh trước · 0–9 : gõ số kênh
- * OK : hiện thông tin kênh (bấm OK lần nữa để thêm/bỏ yêu thích) · Quay lại : về danh sách
+ * OK / ◀ : danh sách kênh (kèm chương trình đang chiếu) · ▶ / Menu : tùy chọn
+ * (yêu thích, tỉ lệ khung hình, hẹn giờ tắt) · Quay lại : về danh sách
  */
 @OptIn(markerClass = UnstableApi.class)
 public class PlayerActivity extends Activity {
@@ -67,12 +71,23 @@ public class PlayerActivity extends Activity {
     private int idx;
     private boolean retried;
     private String entry = "";
+    // Bảng danh sách kênh (trái) và bảng tùy chọn (phải)
+    private LinearLayout listPanel, optPanel;
+    private ListView listView, optView;
+    private ChannelAdapter chAdapter;
+    private OptionAdapter optAdapter;
+    private int zoomMode = 0;      // 0: vừa khung, 1: lấp đầy, 2: kéo giãn
+    private int sleepMin = 0;
+    private static final int[] SLEEP_STEPS = {0, 15, 30, 60, 90, 120};
+    private static final String[] ZOOM_NAMES = {"Vừa khung hình", "Lấp đầy màn hình", "Kéo giãn"};
 
     private final Handler h = new Handler(Looper.getMainLooper());
     private final Runnable hideOsd = () -> osd.setVisibility(View.GONE);
     private final Runnable hideToast = () -> tToast.setVisibility(View.GONE);
     private final Runnable commitEntry = this::commitEntry;
     private final Runnable retry = this::load;
+    private final Runnable sleepRun = this::sleepNow;
+    private final Runnable hidePanels = this::closePanels;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -188,7 +203,7 @@ public class PlayerActivity extends Activity {
         TextView hint = text(13, Color.parseColor("#97A0B3"), false);
         hint.setGravity(Gravity.END);
         hint.setLineSpacing(0, 1.35f);
-        hint.setText("▲ ▼  Chuyển kênh   ·   0–9  Gõ số kênh\nOK  Thêm/bỏ yêu thích   ·   ↩  Quay lại");
+        hint.setText("▲ ▼  Chuyển kênh   ·   0–9  Gõ số kênh   ·   OK  Danh sách kênh\n▶  Tùy chọn: yêu thích, khung hình, hẹn giờ tắt   ·   ↩  Quay lại");
         osd.addView(hint);
         root.addView(osd, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
 
@@ -213,7 +228,239 @@ public class PlayerActivity extends Activity {
         lpT.setMargins(0, dp(24), 0, 0);
         root.addView(tToast, lpT);
 
+        buildPanels(root);
         setContentView(root);
+    }
+
+    private TextView panelTitle(String t) {
+        TextView v = text(22, Color.WHITE, true);
+        v.setText(t);
+        v.setPadding(dp(24), 0, dp(24), dp(4));
+        return v;
+    }
+
+    private ListView panelList() {
+        ListView lv = new ListView(this);
+        lv.setDivider(null);
+        lv.setSelector(round(0x40FFA53A, 10));
+        lv.setDrawSelectorOnTop(false);
+        lv.setItemsCanFocus(false);
+        lv.setVerticalScrollBarEnabled(false);
+        lv.setPadding(dp(12), dp(8), dp(12), dp(16));
+        lv.setClipToPadding(false);
+        return lv;
+    }
+
+    private void buildPanels(FrameLayout root) {
+        GradientDrawable bgL = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[]{0xF50A0C12, 0xEB0A0C12});
+        GradientDrawable bgR = new GradientDrawable(GradientDrawable.Orientation.RIGHT_LEFT, new int[]{0xF50A0C12, 0xEB0A0C12});
+
+        listPanel = new LinearLayout(this);
+        listPanel.setOrientation(LinearLayout.VERTICAL);
+        listPanel.setBackground(bgL);
+        listPanel.setPadding(0, dp(28), 0, 0);
+        listPanel.addView(panelTitle("Danh sách kênh"));
+        TextView sub = text(13, Color.parseColor("#97A0B3"), false);
+        sub.setText("▲ ▼ chọn · OK xem · ▶ hoặc ↩ đóng");
+        sub.setPadding(dp(24), 0, dp(24), dp(10));
+        listPanel.addView(sub);
+        listView = panelList();
+        chAdapter = new ChannelAdapter();
+        listView.setAdapter(chAdapter);
+        listView.setOnItemClickListener((parent, v, pos, id) -> {
+            closePanels();
+            if (pos != idx) go(pos); else showOsd();
+        });
+        listView.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override public void onItemSelected(AdapterView<?> parent, View v, int pos, long id) { bumpPanelTimer(); }
+            @Override public void onNothingSelected(AdapterView<?> parent) { }
+        });
+        listPanel.addView(listView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        listPanel.setVisibility(View.GONE);
+        root.addView(listPanel, new FrameLayout.LayoutParams(dp(440), ViewGroup.LayoutParams.MATCH_PARENT, Gravity.START));
+
+        optPanel = new LinearLayout(this);
+        optPanel.setOrientation(LinearLayout.VERTICAL);
+        optPanel.setBackground(bgR);
+        optPanel.setPadding(0, dp(28), 0, 0);
+        optPanel.addView(panelTitle("Tùy chọn"));
+        TextView sub2 = text(13, Color.parseColor("#97A0B3"), false);
+        sub2.setText("▲ ▼ chọn · OK thay đổi · ◀ hoặc ↩ đóng");
+        sub2.setPadding(dp(24), 0, dp(24), dp(10));
+        optPanel.addView(sub2);
+        optView = panelList();
+        optAdapter = new OptionAdapter();
+        optView.setAdapter(optAdapter);
+        optView.setOnItemClickListener((parent, v, pos, id) -> {
+            bumpPanelTimer();
+            if (pos == 0) toggleFav();
+            else if (pos == 1) cycleZoom();
+            else if (pos == 2) cycleSleep();
+            optAdapter.notifyDataSetChanged();
+        });
+        optPanel.addView(optView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        optPanel.setVisibility(View.GONE);
+        root.addView(optPanel, new FrameLayout.LayoutParams(dp(400), ViewGroup.LayoutParams.MATCH_PARENT, Gravity.END));
+    }
+
+    private boolean panelOpen() {
+        return listPanel.getVisibility() == View.VISIBLE || optPanel.getVisibility() == View.VISIBLE;
+    }
+
+    private void bumpPanelTimer() {
+        h.removeCallbacks(hidePanels);
+        h.postDelayed(hidePanels, 15000);
+    }
+
+    private void openList() {
+        optPanel.setVisibility(View.GONE);
+        osd.setVisibility(View.GONE);
+        chAdapter.notifyDataSetChanged();
+        listPanel.setVisibility(View.VISIBLE);
+        listView.requestFocus();
+        listView.setSelection(idx);
+        bumpPanelTimer();
+    }
+
+    private void openOptions() {
+        listPanel.setVisibility(View.GONE);
+        optAdapter.notifyDataSetChanged();
+        optPanel.setVisibility(View.VISIBLE);
+        optView.requestFocus();
+        optView.setSelection(0);
+        showOsd();
+        bumpPanelTimer();
+    }
+
+    private void closePanels() {
+        h.removeCallbacks(hidePanels);
+        listPanel.setVisibility(View.GONE);
+        optPanel.setVisibility(View.GONE);
+        if (view != null) view.requestFocus();
+    }
+
+    private void cycleZoom() {
+        zoomMode = (zoomMode + 1) % 3;
+        int[] modes = {AspectRatioFrameLayout.RESIZE_MODE_FIT, AspectRatioFrameLayout.RESIZE_MODE_ZOOM, AspectRatioFrameLayout.RESIZE_MODE_FILL};
+        view.setResizeMode(modes[zoomMode]);
+        toast("Khung hình: " + ZOOM_NAMES[zoomMode]);
+    }
+
+    private void cycleSleep() {
+        int i = 0;
+        for (int k = 0; k < SLEEP_STEPS.length; k++) if (SLEEP_STEPS[k] == sleepMin) i = k;
+        sleepMin = SLEEP_STEPS[(i + 1) % SLEEP_STEPS.length];
+        h.removeCallbacks(sleepRun);
+        if (sleepMin > 0) {
+            h.postDelayed(sleepRun, sleepMin * 60000L);
+            toast("Tự tắt sau " + sleepMin + " phút");
+        } else {
+            toast("Đã tắt hẹn giờ");
+        }
+    }
+
+    private void sleepNow() {
+        sleepMin = 0;
+        if (player != null) player.pause();
+        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        tErr.setText("Đã tạm dừng theo hẹn giờ tắt\nBấm OK để xem tiếp");
+        tErr.setVisibility(View.VISIBLE);
+    }
+
+    private void resumeAfterSleep() {
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        tErr.setVisibility(View.GONE);
+        if (player != null) player.play();
+    }
+
+    /** Một dòng kênh trong danh sách: số kênh · tên · chương trình đang chiếu. */
+    private class ChannelAdapter extends BaseAdapter {
+        @Override public int getCount() { return LIST == null ? 0 : LIST.length(); }
+        @Override public Object getItem(int pos) { return LIST.optJSONObject(pos); }
+        @Override public long getItemId(int pos) { return pos; }
+
+        @Override
+        public View getView(int pos, View convert, ViewGroup parent) {
+            LinearLayout row;
+            TextView num, name, sub;
+            if (convert instanceof LinearLayout) {
+                row = (LinearLayout) convert;
+                num = (TextView) row.getChildAt(0);
+                LinearLayout col = (LinearLayout) row.getChildAt(1);
+                name = (TextView) col.getChildAt(0);
+                sub = (TextView) col.getChildAt(1);
+            } else {
+                row = new LinearLayout(PlayerActivity.this);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setPadding(dp(12), dp(9), dp(12), dp(9));
+                num = text(15, Color.WHITE, true);
+                num.setGravity(Gravity.CENTER);
+                num.setMinWidth(dp(48));
+                num.setPadding(dp(6), dp(3), dp(6), dp(3));
+                row.addView(num);
+                LinearLayout col = new LinearLayout(PlayerActivity.this);
+                col.setOrientation(LinearLayout.VERTICAL);
+                col.setPadding(dp(14), 0, 0, 0);
+                name = text(17, Color.WHITE, true);
+                name.setSingleLine(true);
+                sub = text(13, Color.parseColor("#97A0B3"), false);
+                sub.setSingleLine(true);
+                col.addView(name);
+                col.addView(sub);
+                row.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            }
+            JSONObject c = LIST.optJSONObject(pos);
+            if (c == null) return row;
+            int n = c.optInt("num");
+            boolean playing = pos == idx;
+            num.setText(n < 10 ? "0" + n : String.valueOf(n));
+            num.setBackground(round(playing ? Color.parseColor("#F28C18") : 0xFF222838, 7));
+            name.setText((FAVS.contains(c.optString("k")) ? "★ " : "") + c.optString("n"));
+            name.setTextColor(playing ? Color.parseColor("#FFA53A") : Color.WHITE);
+            String epg = c.optString("e", "");
+            sub.setText(playing ? "Đang xem" + (epg.isEmpty() ? "" : " · " + epg.replace("Đang chiếu: ", "")) : (epg.isEmpty() ? c.optString("g") : epg));
+            return row;
+        }
+    }
+
+    /** Các tùy chọn khi đang xem. */
+    private class OptionAdapter extends BaseAdapter {
+        @Override public int getCount() { return 3; }
+        @Override public Object getItem(int pos) { return pos; }
+        @Override public long getItemId(int pos) { return pos; }
+
+        @Override
+        public View getView(int pos, View convert, ViewGroup parent) {
+            LinearLayout row;
+            TextView title, value;
+            if (convert instanceof LinearLayout) {
+                row = (LinearLayout) convert;
+                title = (TextView) row.getChildAt(0);
+                value = (TextView) row.getChildAt(1);
+            } else {
+                row = new LinearLayout(PlayerActivity.this);
+                row.setOrientation(LinearLayout.VERTICAL);
+                row.setPadding(dp(14), dp(12), dp(14), dp(12));
+                title = text(17, Color.WHITE, true);
+                value = text(14, Color.parseColor("#FFA53A"), false);
+                row.addView(title);
+                row.addView(value);
+            }
+            JSONObject c = cur();
+            if (pos == 0) {
+                boolean fav = c != null && FAVS.contains(c.optString("k"));
+                title.setText(fav ? "★ Bỏ khỏi Yêu thích" : "☆ Thêm vào Yêu thích");
+                value.setText(fav ? "Kênh này đang trong danh sách yêu thích" : "Lưu kênh này để xem nhanh");
+            } else if (pos == 1) {
+                title.setText("Tỉ lệ khung hình");
+                value.setText(ZOOM_NAMES[zoomMode]);
+            } else {
+                title.setText("Hẹn giờ tắt");
+                value.setText(sleepMin > 0 ? "Sau " + sleepMin + " phút" : "Đang tắt");
+            }
+            return row;
+        }
     }
 
     /* ---------------- Phát kênh ---------------- */
@@ -297,12 +544,15 @@ public class PlayerActivity extends Activity {
         }
         DIRTY = true;
         showOsd();
+        if (optAdapter != null) optAdapter.notifyDataSetChanged();
+        if (chAdapter != null) chAdapter.notifyDataSetChanged();
     }
 
     private void digit(int d) {
-        if (entry.length() >= 3) entry = "";
+        int max = Math.max(3, String.valueOf(LIST.length()).length());
+        if (entry.length() >= max) entry = "";
         entry += d;
-        tEntry.setText(entry.length() < 3 ? entry + "_" : entry);
+        tEntry.setText(entry.length() < max ? entry + "_" : entry);
         tEntry.setVisibility(View.VISIBLE);
         h.removeCallbacks(commitEntry);
         h.postDelayed(commitEntry, 1500);
@@ -327,6 +577,20 @@ public class PlayerActivity extends Activity {
 
     @Override
     public boolean onKeyDown(int code, KeyEvent e) {
+        // Khi đang mở bảng danh sách / tùy chọn: ▲▼ và OK do bảng xử lý.
+        if (panelOpen()) {
+            bumpPanelTimer();
+            boolean listOpen = listPanel.getVisibility() == View.VISIBLE;
+            if (code == KeyEvent.KEYCODE_BACK || code == KeyEvent.KEYCODE_ESCAPE
+                    || (listOpen && code == KeyEvent.KEYCODE_DPAD_RIGHT)
+                    || (!listOpen && code == KeyEvent.KEYCODE_DPAD_LEFT)) {
+                closePanels();
+                return true;
+            }
+            if (code == KeyEvent.KEYCODE_DPAD_UP || code == KeyEvent.KEYCODE_DPAD_DOWN
+                    || code == KeyEvent.KEYCODE_DPAD_LEFT || code == KeyEvent.KEYCODE_DPAD_RIGHT) return true;
+            return super.onKeyDown(code, e);
+        }
         if (code >= KeyEvent.KEYCODE_0 && code <= KeyEvent.KEYCODE_9) {
             digit(code - KeyEvent.KEYCODE_0);
             return true;
@@ -354,17 +618,21 @@ public class PlayerActivity extends Activity {
                 if (!entry.isEmpty()) {
                     h.removeCallbacks(commitEntry);
                     commitEntry();
-                } else if (osd.getVisibility() == View.VISIBLE) {
-                    toggleFav();
+                } else if (tErr.getVisibility() == View.VISIBLE && player != null && !player.getPlayWhenReady()) {
+                    resumeAfterSleep();
                 } else {
-                    showOsd();
+                    openList();
                 }
                 return true;
             case KeyEvent.KEYCODE_DPAD_LEFT:
+                openList();
+                return true;
             case KeyEvent.KEYCODE_DPAD_RIGHT:
+            case KeyEvent.KEYCODE_MENU:
+                openOptions();
+                return true;
             case KeyEvent.KEYCODE_INFO:
             case KeyEvent.KEYCODE_GUIDE:
-            case KeyEvent.KEYCODE_MENU:
                 showOsd();
                 return true;
             case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE:

@@ -17,8 +17,10 @@
 | Danh sách | Quay lại | Về thanh menu → Trang chủ → hỏi thoát |
 | Đang xem | ▲ / CH+ | Kênh kế tiếp |
 | Đang xem | ▼ / CH− | Kênh trước |
-| Đang xem | OK | Hiện thông tin kênh. Bấm OK lần nữa để thêm hoặc bỏ yêu thích |
-| Đang xem | Quay lại | Về danh sách kênh |
+| Đang xem | OK hoặc ◀ | Mở danh sách kênh (kèm chương trình đang chiếu) |
+| Đang xem | ▶ hoặc Menu | Tùy chọn: yêu thích, tỉ lệ khung hình, hẹn giờ tắt |
+| Đang xem | Quay lại | Đóng bảng đang mở hoặc về danh sách kênh |
+| Trang chủ | Lịch phát sóng | Xem lịch của kênh đang chọn |
 
 ## Tạo file APK
 
