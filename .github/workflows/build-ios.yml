@@ -1,0 +1,61 @@
+name: Build iOS
+
+on:
+  push:
+    paths:
+      - 'ios/**'
+      - '.github/workflows/build-ios.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Cài XcodeGen
+        run: brew install xcodegen
+
+      - name: Tạo project Xcode
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Đóng gói app (chưa ký)
+        working-directory: ios
+        run: |
+          set +e
+          xcodebuild -project BomTV.xcodeproj -target BomTV -configuration Release -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            MARKETING_VERSION=1.${{ github.run_number }} CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            SYMROOT=$PWD/build build > build.log 2>&1
+          status=$?
+          grep -E "error:" build.log | head -20 | while read -r line; do echo "::error::$line"; done
+          tail -n 5 build.log
+          exit $status
+
+      - name: Tạo file IPA
+        working-directory: ios
+        run: |
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/BomTV.app Payload/
+          zip -qry BomTV.ipa Payload
+          ls -lh BomTV.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BomTV-ipa
+          path: ios/BomTV.ipa
+
+      - name: Đăng lên Releases (tag ios-latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete ios-latest --yes --cleanup-tag || true
+          gh release create ios-latest ios/BomTV.ipa \
+            --title "Bờm TV iOS 1.${{ github.run_number }}" \
+            --notes "versionCode=${{ github.run_number }}
+          File IPA chưa ký: cài bằng Sideloadly hoặc AltStore." \
+            --latest=false

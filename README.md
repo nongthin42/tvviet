@@ -66,3 +66,25 @@ Trang **Thể thao** gồm hai phần: các kênh thể thao Việt Nam, và kê
 - **Giao diện**: sửa file `app/src/main/assets/index.html`. Có thể mở thử file này trên trình duyệt máy tính và điều khiển bằng phím mũi tên, Enter và Esc.
 - **Tên ứng dụng**: sửa `android:label` trong `AndroidManifest.xml`.
 - **Biểu tượng**: thay `res/mipmap-*/ic_launcher.png`. Ảnh banner trên màn hình chính Android TV là `res/drawable-xhdpi/banner.png`, kích thước 640×360.
+
+---
+
+# Bờm TV cho iPhone / iPad
+
+Mã nguồn trong thư mục `ios/`:
+- **Giao diện**: `ios/BomTV/index.html`, tối ưu cho iPhone.
+- **Phần app**: viết bằng Swift.
+- **Video**: phát bằng trình phát gốc của iOS, có hình trong hình và AirPlay.
+
+Mỗi lần thư mục `ios/` thay đổi, GitHub (máy Mac của GitHub Actions) tự đóng gói file `BomTV.ipa` chưa ký, và đăng lên mục **Releases** với tag `ios-latest`.
+
+## Cài lên iPhone bằng Sideloadly (Windows hoặc Mac)
+
+1. Tải `BomTV.ipa` ở `https://github.com/nongthin42/tvviet/releases/tag/ios-latest`.
+2. Cài **iTunes** (bản tải trực tiếp từ apple.com, không lấy bản trên Microsoft Store) và **Sideloadly** (sideloadly.io) trên máy tính.
+3. Cắm iPhone vào máy tính, chọn **Tin cậy** trên iPhone.
+4. Mở Sideloadly, kéo `BomTV.ipa` vào, nhập Apple ID rồi bấm **Start**.
+5. Trên iPhone, vào **Cài đặt → Cài đặt chung → Quản lý VPN & thiết bị**, chọn Apple ID của bạn và bấm **Tin cậy**.
+6. Với iOS 16 trở lên: vào **Cài đặt → Quyền riêng tư & Bảo mật → Chế độ nhà phát triển**, bật lên rồi khởi động lại máy.
+
+Khi dùng Apple ID miễn phí, app chạy được **7 ngày**, sau đó phải cài lại bằng Sideloadly. Nếu dùng **AltStore** (altstore.io), app tự gia hạn khi máy tính bật AltServer và cùng mạng Wi-Fi với iPhone.
