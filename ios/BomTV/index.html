@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0C10">
-<meta name="bom-web-version" content="6">
-<meta name="bom-native-min" content="2">
+<meta name="bom-web-version" content="7">
+<meta name="bom-native-min" content="4">
 <meta name="author" content="dRagon studio">
 <title>Bờm TV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -209,6 +209,47 @@ body.mini{padding-bottom:calc(84px + 72px + var(--sab))}
 .tab.on{color:var(--acc2)}
 .tab.on svg{fill:rgba(255,165,58,.18)}
 .page{display:none}.page.on{display:block}
+/* Tab Điều khiển — mô phỏng remote TV thông minh */
+.rc{max-width:360px;margin:12px auto 18px;padding:16px 16px 12px;border-radius:34px;background:linear-gradient(180deg,#22252E,#15171D 55%,#121419);border:.5px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.45)}
+.lcd{border-radius:18px;padding:12px 14px;background:linear-gradient(160deg,#0E1A14,#0A120E);border:.5px solid rgba(52,199,89,.25);min-height:84px;margin-bottom:14px;color:#BFF5CF}
+.lcd .t{display:flex;align-items:center;gap:10px}
+.lcd .no{font:800 30px/1 ui-monospace,"SF Mono",Menlo,monospace;color:#5CF08A;letter-spacing:.06em;text-shadow:0 0 12px rgba(92,240,138,.45);min-width:64px;font-variant-numeric:tabular-nums}
+.lcd .nm{min-width:0;flex:1}.lcd .nm b{display:block;font-size:16px;color:#E9FFF0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcd .nm small{display:block;font-size:12.5px;color:#8FD6A6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcd .st{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.lcd .st span{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(92,240,138,.12);color:#9EF0B9}
+.lcd .st span.off{opacity:.4}
+.lcd.typing .no{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.45}}
+.rrow{display:grid;gap:10px;margin-bottom:14px}.rrow.r4{grid-template-columns:repeat(4,1fr)}.rrow.r3{grid-template-columns:repeat(3,1fr);margin-top:14px}
+.rb{height:54px;border-radius:16px;background:#2A2E39;color:#DDE1EA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 0 rgba(0,0,0,.35);transition:transform .08s,background .12s}
+.rb svg{width:21px;height:21px}.rb small{font-size:10px;font-weight:600;color:#9AA1B1}
+.rb:active,.rk button:active,.dp:active,.num button:active,.ckeys button:active{transform:scale(.94);background:#3A3F4D}
+.rb.pwr{background:#3A1C1F;color:#FF5A5F}.rb.pwr svg{width:26px;height:26px}
+.rb.on{color:var(--gold)}.rb.on svg{fill:rgba(255,197,61,.3)}
+.rb.sm{width:54px;height:54px;border-radius:50%}
+.dpad{position:relative;width:224px;height:224px;margin:4px auto 0;border-radius:50%;background:radial-gradient(circle at 50% 40%,#2F3340,#1E2129);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.4)}
+.dp{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:#E3E6EE;border-radius:16px;width:72px;height:66px}
+.dp svg{width:26px;height:26px}.dp small{font-size:9.5px;font-weight:700;color:#8C93A3;letter-spacing:.04em}
+.dp.up{top:4px;left:76px}.dp.dn{bottom:4px;left:76px;flex-direction:column-reverse}.dp.lf{left:4px;top:79px;width:66px}.dp.rt{right:4px;top:79px;width:66px}
+.dp.ok{left:62px;top:62px;width:100px;height:100px;border-radius:50%;background:linear-gradient(180deg,#F59A2E,#E07C0C);color:#fff;font-size:20px;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(242,140,24,.35)}
+.dp.ok:active{background:#D2700A}
+.dp.ok.typing{font-size:15px}
+.rock{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin-bottom:16px}
+.rk{display:flex;flex-direction:column;align-items:center;border-radius:30px;background:#2A2E39;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 0 rgba(0,0,0,.35);overflow:hidden;justify-self:center;width:66px}
+.rk button{width:66px;height:52px;display:grid;place-items:center;font-size:26px;font-weight:600;color:#EEF0F5}.rk button svg{width:24px;height:24px}
+.rk span{font-size:10.5px;font-weight:800;color:#8C93A3;letter-spacing:.08em;padding:2px 0}
+.rmid{display:flex;flex-direction:column;gap:12px}
+.num{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.num button{height:50px;border-radius:25px;background:#2A2E39;font-size:22px;font-weight:700;color:#fff;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 0 rgba(0,0,0,.35)}
+.num button svg{width:22px;height:22px;color:#AEB4C2}.num button.go{background:#1F3A2A}.num button.go svg{color:#5CF08A}
+.ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ckeys button{height:46px;border-radius:12px;background:#2A2E39;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10.5px;font-weight:700;color:#C9CED9}
+.ckeys i{width:22px;height:5px;border-radius:3px}
+.ckeys .c1 i{background:#FF453A}.ckeys .c2 i{background:#34C759}.ckeys .c3 i{background:#FFD60A}.ckeys .c4 i{background:#0A84FF}
+.ckeys button.on{background:#343947;color:#fff}
+.rc .brand{text-align:center;font-size:11px;color:#5D6577;margin-top:12px;letter-spacing:.04em}.rc .brand b{color:#34C759}
+@media (max-width:360px){.dpad{transform:scale(.9);margin:-8px auto -10px}}
+
 .toast{position:fixed;left:50%;bottom:calc(92px + var(--pbot,0px) + var(--sab));z-index:60;transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:.25s;background:rgba(244,245,248,.97);color:#0B0C10;font-size:14px;font-weight:600;padding:10px 16px;border-radius:14px;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 /* bảng cập nhật */
@@ -220,28 +261,6 @@ body.mini{padding-bottom:calc(84px + 72px + var(--sab))}
 .sheet h3{margin:10px 0 4px;font-size:19px}
 .sheet p{margin:0 0 16px;color:var(--sub);font-size:14.5px}
 .sheet .btn{width:100%;height:48px;margin-top:8px;font-size:16px}
-.ctrl{margin:10px 0 14px;padding:14px;border-radius:18px;background:linear-gradient(160deg,#1C1F27,#14161C);border:.5px solid var(--line)}
-.ctrl .now{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.ctrl .now .n{flex:none;min-width:44px;height:30px;padding:0 8px;border-radius:9px;background:var(--acc);color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
-.ctrl .now b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ctrl .now small{display:block;font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.cbtn{height:58px;border-radius:14px;background:#262A35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12.5px;font-weight:700;color:#DDE1EA}
-.cbtn svg{width:22px;height:22px}
-.cbtn:active{background:#323746;transform:scale(.97)}
-.cbtn.mid{background:var(--acc);color:#fff}
-.near{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px -14px 0;padding:0 14px 2px}
-.near::-webkit-scrollbar{display:none}
-.nch{flex:none;display:flex;align-items:center;gap:7px;height:38px;padding:0 12px 0 6px;border-radius:19px;background:#22252F;font-size:13.5px;font-weight:600;color:#C9CED9;white-space:nowrap;max-width:190px}
-.nch i{font-style:normal;min-width:28px;height:26px;padding:0 5px;border-radius:13px;background:#323746;color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;font-variant-numeric:tabular-nums}
-.nch span{overflow:hidden;text-overflow:ellipsis}
-.nch.on{background:#fff;color:#0B0C10}.nch.on i{background:var(--acc)}
-.kp .disp{height:64px;margin:6px 0 12px;border-radius:14px;background:#0F1116;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;letter-spacing:.12em;font-variant-numeric:tabular-nums}
-.kp .disp small{font-size:14px;letter-spacing:0;font-weight:600;color:var(--sub);margin-left:10px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.kp .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.kp .k{height:56px;border-radius:14px;background:#262A35;font-size:24px;font-weight:700;color:#fff}
-.kp .k:active{background:#3A3F4E}
-.kp .k.ok{background:var(--acc);font-size:17px}.kp .k.del{font-size:16px;color:#C9CED9}
 .credit{text-align:center;color:#6B7282;font-size:12.5px;margin:18px 0 24px}
 .credit b{color:#C9CED9}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -282,7 +301,6 @@ body.mini{padding-bottom:calc(84px + 72px + var(--sab))}
 <!-- NỘI DUNG -->
 <main>
  <div class="page wrap" id="pg-home">
-  <div id="ctrlTop"></div>
   <p class="hello" id="hello"></p>
   <div class="search"><span data-i="search"></span><input type="search" id="q0" placeholder="Tìm kênh: VTV3, thể thao, Vĩnh Long…" autocomplete="off" enterkeyhint="search"><div class="drop" id="q0d"></div></div>
   <div class="chips" id="quick"></div>
@@ -300,6 +318,50 @@ body.mini{padding-bottom:calc(84px + 72px + var(--sab))}
   <div id="sport"></div>
  </div>
  <div class="page wrap" id="pg-fav"><div id="favs" style="padding-top:8px"></div></div>
+ <div class="page wrap" id="pg-ctl">
+  <div class="rc" id="rc">
+   <div class="lcd" id="rcLcd"></div>
+   <div class="rrow r4">
+    <button class="rb pwr" data-rc="power" aria-label="Nguồn"><span data-i="power"></span></button>
+    <button class="rb" data-rc="mute" aria-label="Tắt tiếng"><span data-i="mute"></span><small>Tắt tiếng</small></button>
+    <button class="rb" data-rc="info" aria-label="Thông tin"><span data-i="info"></span><small>Thông tin</small></button>
+    <button class="rb" data-rc="list" aria-label="Danh sách kênh"><span data-i="list"></span><small>Kênh</small></button>
+   </div>
+   <div class="dpad">
+    <button class="dp up" data-rc="next" aria-label="Kênh tiếp"><span data-i="up"></span><small>CH+</small></button>
+    <button class="dp lf" data-rc="volDown" aria-label="Giảm âm lượng"><span data-i="left"></span><small>VOL−</small></button>
+    <button class="dp ok" data-rc="ok" aria-label="OK" id="rcOk">OK</button>
+    <button class="dp rt" data-rc="volUp" aria-label="Tăng âm lượng"><span data-i="right"></span><small>VOL+</small></button>
+    <button class="dp dn" data-rc="prev" aria-label="Kênh trước"><span data-i="down"></span><small>CH−</small></button>
+   </div>
+   <div class="rrow r3">
+    <button class="rb" data-rc="recall" aria-label="Kênh vừa xem"><span data-i="recall"></span><small>Quay lại</small></button>
+    <button class="rb" data-rc="home" aria-label="Trang chủ"><span data-i="home"></span><small>Trang chủ</small></button>
+    <button class="rb" data-rc="fav" aria-label="Yêu thích" id="rcFav"><span data-i="star"></span><small>Yêu thích</small></button>
+   </div>
+   <div class="rock">
+    <div class="rk"><button data-rc="volUp" aria-label="Tăng âm lượng">+</button><span>VOL</span><button data-rc="volDown" aria-label="Giảm âm lượng">−</button></div>
+    <div class="rmid">
+     <button class="rb sm" data-rc="playPause" aria-label="Phát hoặc tạm dừng" id="rcPP"><span data-i="pausef"></span></button>
+     <button class="rb sm" data-rc="mode" aria-label="Thu nhỏ hoặc mở rộng" id="rcMode"><span data-i="mini"></span></button>
+    </div>
+    <div class="rk"><button data-rc="next" aria-label="Kênh tiếp"><span data-i="chup"></span></button><span>CH</span><button data-rc="prev" aria-label="Kênh trước"><span data-i="chdn"></span></button></div>
+   </div>
+   <div class="num">
+    <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button>
+    <button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button>
+    <button data-n="7">7</button><button data-n="8">8</button><button data-n="9">9</button>
+    <button data-n="del" aria-label="Xóa số"><span data-i="back"></span></button><button data-n="0">0</button><button data-n="go" class="go" aria-label="Chuyển kênh"><span data-i="check"></span></button>
+   </div>
+   <div class="ckeys">
+    <button data-rc="zoom" class="c1" id="rcZoom"><i></i>Thu phóng</button>
+    <button data-rc="sleep" class="c2" id="rcSleep"><i></i>Hẹn giờ</button>
+    <button data-rc="pip" class="c3"><i></i>PiP</button>
+    <button data-rc="full" class="c4"><i></i>Toàn màn</button>
+   </div>
+   <p class="brand">Bờm TV · <b>dRagon studio</b></p>
+  </div>
+ </div>
  <div class="page" id="pg-set">
   <div class="wrap"><div class="seg" id="seg"><button data-seg="src" class="on">Nguồn kênh</button><button data-seg="sport">Nguồn thể thao</button><button data-seg="app">Ứng dụng</button></div></div>
 
@@ -359,20 +421,19 @@ body.mini{padding-bottom:calc(84px + 72px + var(--sab))}
  <button class="tab" data-tab="list"><span data-i="grid"></span>Kênh</button>
  <button class="tab" data-tab="sport"><span data-i="ball"></span>Thể thao</button>
  <button class="tab" data-tab="fav"><span data-i="star"></span>Yêu thích</button>
+ <button class="tab" data-tab="ctl"><span data-i="remote"></span>Điều khiển</button>
  <button class="tab" data-tab="set"><span data-i="gear"></span>Cài đặt</button>
 </nav>
 <div class="toast" id="toast"></div>
-<div class="sheet" id="kpad"><div class="box kp"><h3>Chọn số kênh</h3><div class="disp" id="kpD"></div>
- <div class="keys"><button class="k" data-kp="1">1</button><button class="k" data-kp="2">2</button><button class="k" data-kp="3">3</button><button class="k" data-kp="4">4</button><button class="k" data-kp="5">5</button><button class="k" data-kp="6">6</button><button class="k" data-kp="7">7</button><button class="k" data-kp="8">8</button><button class="k" data-kp="9">9</button><button class="k del" data-kp="del">Xóa</button><button class="k" data-kp="0">0</button><button class="k ok" data-kp="ok">Xem</button></div>
- <button class="btn" id="kpNo" style="width:100%;height:46px;margin-top:10px">Đóng</button></div></div>
 <div class="sheet" id="sheet"><div class="box"><img id="shImg" alt=""><h3 id="shT"></h3><p id="shM"></p><button class="btn pri" id="shOk"></button><button class="btn" id="shNo">Để sau</button></div></div>
 
 <script>
 (function(){
 var DEF='https://iptv-org.github.io/iptv/countries/vn.m3u',SPORT_DEF='https://iptv-org.github.io/iptv/categories/sports.m3u',REPO='nongthin42/tvviet';
-var WEBV=6;
+var WEBV=7;
 var NAT=window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.native?webkit.messageHandlers.native:null;
 var ICONS={
+ power:'<path d="M12 3.5v8"/><path d="M7.2 6.6a7.5 7.5 0 1 0 9.6 0"/>',mute:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',vol:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/>',list:'<path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20"/><circle cx="4.6" cy="6.5" r=".9" fill="currentColor"/><circle cx="4.6" cy="12" r=".9" fill="currentColor"/><circle cx="4.6" cy="17.5" r=".9" fill="currentColor"/>',up:'<path d="M6 14.5l6-6 6 6"/>',down:'<path d="M6 9.5l6 6 6-6"/>',left:'<path d="M14.5 6l-6 6 6 6"/>',right:'<path d="M9.5 6l6 6-6 6"/>',chup:'<path d="M6 14.5l6-6 6 6"/>',chdn:'<path d="M6 9.5l6 6 6-6"/>',recall:'<path d="M9 7H4.5V2.5"/><path d="M4.8 7A8 8 0 1 1 4 12"/>',mini:'<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 14.5h18"/>',back:'<path d="M9 5.5h10.5a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5.5-6.5z"/><path d="M11.5 9.5l5 5M16.5 9.5l-5 5"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',remote:'<rect x="7" y="2.5" width="10" height="19" rx="3.5"/><circle cx="12" cy="9" r="2.4"/><path d="M10 14.5h.01M14 14.5h.01M10 17.5h.01M14 17.5h.01"/>',
  home:'<path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/>',
  grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
  star:'<path d="M12 3.6l2.6 5.2 5.8.9-4.2 4.1 1 5.7L12 16.8l-5.2 2.7 1-5.7-4.2-4.1 5.8-.9z"/>',
@@ -519,20 +580,73 @@ function greet(){var h=new Date().getHours();return h<11?'Chào buổi sáng':h<
 /* ---------- Điều khiển kênh ---------- */
 function qIndex(){var q=st.queue.length?st.queue:vis();for(var i=0;i<q.length;i++)if(st.cur&&q[i].key===st.cur.key)return i;return -1}
 function stepCh(d){var q=st.queue.length?st.queue:vis();if(!q.length||!st.cur)return;var i=qIndex();play(q[(i+d+q.length)%q.length])}
-function ctrlHTML(){
- var c=st.cur;if(!c)return '';var q=st.queue.length?st.queue:vis(),i=qIndex(),nn=nowNext(c),near='';
- var a=Math.max(0,i-8),b=Math.min(q.length,i+12);
- for(var j=a;j<b;j++){var x=q[j];near+='<button class="nch'+(j===i?' on':'')+'" data-k="'+esc(x.key)+'"><i>'+pad(x.num)+'</i><span>'+esc(x.name)+'</span></button>'}
- return '<section class="ctrl" id="ctrl"><div class="now"><span class="n">'+pad(c.num)+'</span><div style="min-width:0;flex:1"><b>'+esc(c.name)+'</b><small>'+(nn&&nn.now?'Đang chiếu: '+esc(nn.now[2]):esc(subOf(c)))+'</small></div></div>'+
-  '<div class="cbtns"><button class="cbtn" data-step="-1">'+ic('prev')+'Kênh trước</button><button class="cbtn mid" data-keypad>'+ic('grid')+'Số kênh</button><button class="cbtn" data-step="1">'+ic('next')+'Kênh sau</button></div>'+
-  '<div class="near" id="near">'+near+'</div></section>';
+
+/* ---------- Tab Điều khiển (remote) ---------- */
+var rs={active:false,mode:'',muted:false,volume:100,sleep:0,zoom:false,playing:false,full:false,key:''},rcBuf='',rcT,rcPoll,rcPrev='',rcLast='';
+function chByNum(n){var c=null;st.all.forEach(function(x){if(x.num===n)c=x});return c}
+function ctl(cmd){
+ if(!NAT)return Promise.resolve(rs);
+ return NAT.postMessage({action:'ctl',cmd:cmd}).then(function(r){if(r&&typeof r==='object'){rs=r;renderRemote()}return rs}).catch(function(){return rs});
 }
-function scrollNear(){var n=$('near');if(!n)return;var on=n.querySelector('.on');if(on)n.scrollLeft=on.offsetLeft-n.clientWidth/2+on.offsetWidth/2}
-var kpBuf='',kpT;
-function kpShow(){var c=null,n=parseInt(kpBuf,10);st.all.forEach(function(x){if(x.num===n)c=x});$('kpD').innerHTML=(kpBuf||'<span style="color:#5D6577">_ _ _</span>')+(kpBuf?'<small>'+(c?esc(c.name):'Không có kênh này')+'</small>':'')}
-function kpGo(){var n=parseInt(kpBuf,10),c=null;st.all.forEach(function(x){if(x.num===n)c=x});kpBuf='';$('kpad').classList.remove('on');if(c)play(c);else if(!isNaN(n))toast('Không có kênh số '+n)}
-$('kpad').addEventListener('click',function(e){var k=e.target.closest('[data-kp]');if(e.target.id==='kpad'||e.target.id==='kpNo'){$('kpad').classList.remove('on');return}if(!k)return;var v=k.getAttribute('data-kp');clearTimeout(kpT);
- if(v==='del')kpBuf=kpBuf.slice(0,-1);else if(v==='ok'){kpGo();return}else if(kpBuf.length<4)kpBuf+=v;kpShow();if(kpBuf.length>=Math.max(3,String(st.all.length).length))kpT=setTimeout(kpGo,900)});
+function haptic(){if(NAT)NAT.postMessage({action:'ctl',cmd:'haptic'}).catch(function(){})}
+function trackCur(){var k=st.cur?st.cur.key:'';if(k&&k!==rcLast){if(rcLast)rcPrev=rcLast;rcLast=k}}
+function renderRemote(){
+ trackCur();
+ var el=$('rcLcd');if(!el)return;
+ var c=st.cur,on=!!(c&&(rs.active||!NAT)),h;
+ if(rcBuf){var t=chByNum(parseInt(rcBuf,10));
+  h='<div class="t"><span class="no">'+esc(rcBuf)+'</span><div class="nm"><b>'+(t?esc(t.name):'Không có kênh này')+'</b><small>'+(t?'Bấm ✓ hoặc OK để chuyển kênh':'Kiểm tra lại số kênh')+'</small></div></div>';
+ }else if(on){var nn=nowNext(c);
+  h='<div class="t"><span class="no">'+pad(c.num)+'</span><div class="nm"><b>'+esc(c.name)+'</b><small>'+(nn&&nn.now?'Đang chiếu: '+esc(nn.now[2]):esc(subOf(c)))+'</small></div></div>'+
+   '<div class="st"><span>'+(rs.playing||!NAT?'▶ Đang phát':'❚❚ Tạm dừng')+'</span><span'+(rs.muted?'':' class="off"')+'>'+(rs.muted?'Tắt tiếng':'Âm lượng '+rs.volume+'%')+'</span>'+
+   (rs.sleep?'<span>Hẹn giờ '+rs.sleep+' phút</span>':'')+(rs.zoom?'<span>Phóng to</span>':'')+(rs.mode==='mini'?'<span>Thu nhỏ</span>':'')+'</div>';
+ }else{
+  h='<div class="t"><span class="no">– –</span><div class="nm"><b>Chưa mở kênh</b><small>Bấm nút nguồn, CH hoặc nhập số kênh để xem</small></div></div>';
+ }
+ el.innerHTML=h;el.classList.toggle('typing',!!rcBuf);
+ $('rcOk').textContent=rcBuf?'Xem':'OK';$('rcOk').classList.toggle('typing',!!rcBuf);
+ var f=$('rcFav');if(f)f.classList.toggle('on',!!(c&&st.fav.indexOf(c.key)>=0));
+ var pp=$('rcPP');if(pp)pp.innerHTML=ic(on&&rs.playing===false&&NAT?'playf':'pausef');
+ var zm=$('rcZoom');if(zm)zm.classList.toggle('on',!!rs.zoom);
+ var sl=$('rcSleep');if(sl)sl.classList.toggle('on',!!rs.sleep);
+}
+function rcStart(c){if(!c)return;play(c);if(NAT)setTimeout(function(){if(st.tab==='ctl')ctl('mini')},700)}
+function rcGo(){clearTimeout(rcT);var n=parseInt(rcBuf,10),c=chByNum(n);rcBuf='';if(c)rcStart(c);else if(!isNaN(n))toast('Không có kênh số '+n);renderRemote()}
+function needOn(){if(st.cur&&(rs.active||!NAT))return true;toast('Chưa mở kênh nào — bấm nút nguồn để bật');return false}
+function rcCmd(k){
+ if(k==='ok'){if(rcBuf){rcGo();return}if(!needOn())return;ctl('playPause');return}
+ if(rcBuf&&k!=='list'){rcBuf='';clearTimeout(rcT)}
+ switch(k){
+  case 'power':
+   if(st.cur&&(rs.active||!NAT)){haptic();if(NAT)ctl('close').then(function(){st.cur=null;renderAll()});else{st.cur=null;renderAll()}}
+   else{var c=byKey(S.get('last',''))||vis()[0];if(c)rcStart(c);else toast('Chưa có danh sách kênh')}
+   return;
+  case 'next':case 'prev':
+   if(st.cur&&rs.active&&NAT){ctl(k);return}
+   if(st.cur&&!NAT){stepCh(k==='next'?1:-1);return}
+   var q=vis();if(q.length)rcStart(byKey(S.get('last',''))||q[0]);return;
+  case 'recall':
+   var p=byKey(rcPrev);if(p){haptic();rcStart(p)}else toast('Chưa có kênh xem trước đó');return;
+  case 'list':haptic();rcBuf='';show('list');return;
+  case 'home':haptic();show('home');return;
+  case 'fav':if(!st.cur){toast('Chưa mở kênh nào');return}haptic();toggleFav(st.cur);if(NAT)ctl('state');return;
+  case 'mode':if(!needOn())return;ctl(rs.mode==='mini'?'expand':'mini');return;
+  default:if(!needOn())return;ctl(k);
+ }
+}
+$('rc').addEventListener('click',function(e){
+ var b=e.target.closest('[data-rc],[data-n]');if(!b)return;
+ if(b.hasAttribute('data-rc')){rcCmd(b.getAttribute('data-rc'));return}
+ var v=b.getAttribute('data-n');haptic();clearTimeout(rcT);
+ if(v==='go'){if(rcBuf)rcGo();return}
+ if(v==='del')rcBuf=rcBuf.slice(0,-1);else if(rcBuf.length<4)rcBuf+=v;
+ renderRemote();
+ if(rcBuf)rcT=setTimeout(rcGo,rcBuf.length>=Math.max(3,String(st.all.length).length)?700:2200);
+});
+function rcEnter(){
+ if(NAT)ctl('state').then(function(r){if(r&&r.active&&r.mode!=='mini')ctl('mini')});
+ renderRemote();clearInterval(rcPoll);rcPoll=setInterval(function(){if(st.tab==='ctl'&&!document.hidden&&NAT)ctl('state')},2000);
+}
 
 function renderHome(){
  var v=vn();
@@ -540,14 +654,13 @@ function renderHome(){
  var qk=[['p:vtv','VTV'],['p:htv','HTV'],['go:sport','Thể thao'],['c:Tin tức','Tin tức'],['c:Thiếu nhi','Thiếu nhi'],['c:Phim','Phim'],['p:loc','Địa phương']].filter(function(x){return x[0]==='go:sport'||v.some(function(c){return match(c,x[0])})});
  $('quick').innerHTML=qk.map(function(x){return '<button class="chip" data-more="'+esc(x[0])+'">'+esc(x[1])+'</button>'}).join('');
  if(!st.all.length){$('home').innerHTML=loadErr?errBox():skel();return}
- $('ctrlTop').innerHTML=st.cur?ctrlHTML():'';$('hello').style.display=st.cur?'none':'';
- var h=st.cur?schedHTML(st.cur):'',rec=st.recent.map(byKey).filter(function(c){return c&&!(st.geo&&c.geo)}),fv=st.fav.map(byKey).filter(Boolean);
+  var h=st.cur?schedHTML(st.cur):'',rec=st.recent.map(byKey).filter(function(c){return c&&!(st.geo&&c.geo)}),fv=st.fav.map(byKey).filter(Boolean);
  if(rec.length)h+=rail('recent','Xem gần đây','',rec);
  if(fv.length)h+=rail('fav','Kênh yêu thích','',fv,'go:fav');
  PROV.forEach(function(p){if(p.k==='intl')return;var r=v.filter(function(c){return c.prov===p.k});if(r.length)h+=rail('p:'+p.k,p.k==='loc'?'Đài địa phương':p.k==='nat'?'Kênh quốc gia':'Kênh '+p.l,p.t+' · '+r.length+' kênh',r,r.length>4?'p:'+p.k:'')});
  var it=vis().filter(function(c){return c.prov==='intl'});if(it.length)h+=rail('intl','Thể thao quốc tế',it.length+' kênh · bóng đá, tennis, đua xe…',it,'go:sport');
  ['Tin tức','Thiếu nhi','Phim'].forEach(function(cat){var r=v.filter(function(c){return c.cats.indexOf(cat)>=0});if(r.length>1)h+=rail('c:'+cat,cat,r.length+' kênh',r,'c:'+cat)});
- $('home').innerHTML=h;scrollNear();
+ $('home').innerHTML=h;
 }
 function renderList(){
  var v=vn(),d=[{k:'all',l:'Tất cả',n:v.length}];
@@ -593,12 +706,13 @@ function renderNp(){
  $('npLogo').innerHTML=logo(c,'l40');$('npName').textContent=c.name;$('npSub').textContent=subOf(c)+(c.q?' · '+c.q:'');
  var f=isFav(c);$('bFav').classList.toggle('on',f);
 }
-function renderAll(){renderHome();renderList();renderSport();renderFav();renderInfo();renderNp()}
+function renderAll(){renderHome();renderList();renderSport();renderFav();renderInfo();renderNp();renderRemote()}
 
 /* ---------- Tab ---------- */
-var TITLES={home:'Bờm TV',list:'Tất cả kênh',sport:'Thể thao',fav:'Yêu thích',set:'Cài đặt'},scrollMem={};
+var TITLES={home:'Bờm TV',list:'Tất cả kênh',sport:'Thể thao',fav:'Yêu thích',ctl:'Điều khiển',set:'Cài đặt'},scrollMem={};
 function show(t){
  if(t==='fav')renderFav();
+ if(t==='ctl')rcEnter();else clearInterval(rcPoll);
  scrollMem[st.tab]=window.scrollY;st.tab=t;S.set('tab',t);
  [].forEach.call(document.querySelectorAll('.page'),function(p){p.classList.toggle('on',p.id==='pg-'+t)});
  [].forEach.call(document.querySelectorAll('.tab'),function(b){b.classList.toggle('on',b.getAttribute('data-tab')===t)});
@@ -672,9 +786,7 @@ document.addEventListener('touchmove',function(e){var t=e.touches[0];if(Math.abs
 document.addEventListener('touchend',function(){clearTimeout(lpT)});
 document.addEventListener('contextmenu',function(e){if(e.target.closest('.card'))e.preventDefault()});
 document.addEventListener('click',function(e){
- var t=e.target.closest('[data-fav],[data-k],[data-tab],[data-go],[data-more],[data-chip],[data-schip],[data-reload],[data-sportmore],[data-srcset],[data-sdel],[data-schedall],[data-step],[data-keypad]');if(!t)return;
- if(t.hasAttribute('data-step')){stepCh(+t.getAttribute('data-step'));return}
- if(t.hasAttribute('data-keypad')){kpBuf='';kpShow();$('kpad').classList.add('on');return}
+ var t=e.target.closest('[data-fav],[data-k],[data-tab],[data-go],[data-more],[data-chip],[data-schip],[data-reload],[data-sportmore],[data-srcset],[data-sdel],[data-schedall]');if(!t)return;
  if(t.hasAttribute('data-schedall')){schedAll=true;renderSched();return}
  if(t.hasAttribute('data-srcset')){showSeg('sport');scrollMem.set=0;show('set');return}
  if(t.hasAttribute('data-sdel')){var a=sportSrcs(),i=+t.getAttribute('data-sdel');if(t.getAttribute('data-armed')){a.splice(i,1);S.set('sports',a);renderInfo();load(true)}else{t.setAttribute('data-armed','1');toast('Chạm thùng rác lần nữa để xóa nguồn');setTimeout(function(){t.removeAttribute('data-armed')},3000)}return}
@@ -771,7 +883,7 @@ window.bomNative={
  insets:function(top,bottom){var r=document.documentElement.style;r.setProperty('--ptop',top+'px');r.setProperty('--pbot',bottom+'px');r.setProperty('--hdk',top>0?'0':'1')},
  channel:function(key){var c=byKey(key);if(!c)return;st.cur=c;schedAll=false;lastEpgSent='';setTimeout(sendEpg,50);st.recent=[c.key].concat(st.recent.filter(function(k){return k!==c.key})).slice(0,20);S.set('recent',st.recent);S.set('last',c.key);renderAll()},
  fav:function(key,on){var i=st.fav.indexOf(key);if(on&&i<0)st.fav.push(key);if(!on&&i>=0)st.fav.splice(i,1);S.set('fav',st.fav);renderAll()},
- closed:function(){st.cur=null;renderAll()}
+ closed:function(){st.cur=null;rs.active=false;renderAll()}
 };
 
 /* ---------- Phiên bản & cập nhật ngay trong app ---------- */
@@ -779,7 +891,7 @@ var info={app:'',build:0,web:WEBV};
 function sheet(o){$('shImg').src=document.querySelector('.hd img').src;$('shT').textContent=o.t;$('shM').textContent=o.m;$('shOk').textContent=o.ok;$('shOk').onclick=function(){$('sheet').classList.remove('on');o.onOk()};$('sheet').classList.add('on')}
 $('shNo').onclick=function(){$('sheet').classList.remove('on')};
 $('sheet').addEventListener('click',function(e){if(e.target.id==='sheet')$('sheet').classList.remove('on')});
-function applyWeb(){toast('Đang áp dụng bản cập nhật…');NAT.postMessage({action:'reload'}).catch(function(){})}
+function applyWeb(){toast('Đang cập nhật giao diện mới…');NAT.postMessage({action:'reload'}).catch(function(){})}
 function checkUpdate(manual){
  if(!NAT){if(manual)$('updMsg').textContent='Chỉ kiểm tra được trong ứng dụng trên iPhone.';return}
  if(manual)$('updMsg').textContent='Đang kiểm tra…';
@@ -788,7 +900,8 @@ function checkUpdate(manual){
   if(w>WEBV){
    $('updMsg').innerHTML='Đã tải bản cập nhật mới. <a href="#" id="applyNow" style="color:var(--acc2);font-weight:700">Cập nhật ngay</a>';
    $('applyNow').onclick=function(e){e.preventDefault();applyWeb()};
-   sheet({t:'Bờm TV có bản cập nhật mới',m:'Bản mới đã được tải về. Chạm “Cập nhật ngay” để dùng luôn, không cần cài lại ứng dụng.',ok:'Cập nhật ngay',onOk:applyWeb});
+   if(!manual){applyWeb();return}
+   sheet({t:'Bờm TV có bản cập nhật mới',m:'Bản cập nhật '+w+' đã được tải về. Chạm “Cập nhật ngay” để dùng luôn, không cần cài lại ứng dụng.',ok:'Cập nhật ngay',onOk:applyWeb});
   }else if(r.needNative){
    $('updMsg').innerHTML='Bản mới cần cài lại ứng dụng (file BomTV.ipa) bằng Sideloadly hoặc AltStore.';
    if(manual)sheet({t:'Bản mới cần cài lại ứng dụng',m:'Bản cập nhật này thay đổi phần lõi của ứng dụng nên cần cài lại file BomTV.ipa bằng Sideloadly hoặc AltStore.',ok:'Mở trang tải',onOk:function(){NAT.postMessage({action:'open',url:'https://github.com/'+REPO+'/releases/tag/ios-latest'})}});
@@ -796,16 +909,18 @@ function checkUpdate(manual){
  }).catch(function(e){if(manual)$('updMsg').textContent='Không kiểm tra được: '+errMsg(e)});
 }
 $('chk').onclick=function(){checkUpdate(true)};
+var lastChk=Date.now();document.addEventListener('visibilitychange',function(){if(!document.hidden&&NAT&&Date.now()-lastChk>20*60000){lastChk=Date.now();checkUpdate(false)}});
 if(NAT)NAT.postMessage({action:'version'}).then(function(x){
- if(x&&typeof x==='object'){info.app=x.app;info.build=+x.build||0;$('iVer').textContent=x.app+' (build '+info.build+')'}else{$('iVer').textContent=String(x)}
+ if(x&&typeof x==='object'){info.app=x.app;info.build=+x.build||0;$('iVer').textContent=x.app+' · cập nhật '+WEBV}else{$('iVer').textContent=String(x)}
  setTimeout(function(){checkUpdate(false)},3500);
 }).catch(function(){});
-else $('iVer').textContent='Bản web';
+else $('iVer').textContent='Bản web · cập nhật '+WEBV;
+(function(){var lw=+S.get('lastWeb',0);if(lw&&lw<WEBV)setTimeout(function(){toast('Đã cập nhật lên bản cập nhật '+WEBV)},900);S.set('lastWeb',WEBV)})();
 
 /* ---------- Khởi động ---------- */
 var cache=S.get('cache',null),sc=S.get('scache',null);
 if(cache&&cache.t){try{st.all=combine(cache.t,sc?(Array.isArray(sc)?sc:[sc.t]):null);st.at=cache.at}catch(e){}}
-renderAll();show(['home','list','sport','fav','set'].indexOf(S.get('tab','home'))>=0?S.get('tab','home'):'home');
+renderAll();show(['home','list','sport','fav','ctl','set'].indexOf(S.get('tab','home'))>=0?S.get('tab','home'):'home');
 if(st.auto&&st.all.length){var lc=byKey(S.get('last',''));if(lc)play(lc)}
 load(false);
 loadEpg();setInterval(refreshEpg,60000);setInterval(loadEpg,3*3600000);

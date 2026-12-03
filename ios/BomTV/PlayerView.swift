@@ -582,12 +582,12 @@ final class PlayerView: UIView, UIGestureRecognizerDelegate {
         }
     }
 
-    @objc private func togglePlay() {
+    @objc func togglePlay() {
         if player.timeControlStatus == .paused { player.play() } else { player.pause() }
         if overlay.alpha > 0 { showControls(true) }
     }
 
-    @objc private func togglePiP() {
+    @objc func togglePiP() {
         guard let pip = pip else { return }
         if pip.isPictureInPictureActive { pip.stopPictureInPicture() } else { pip.startPictureInPicture() }
     }
@@ -604,7 +604,7 @@ final class PlayerView: UIView, UIGestureRecognizerDelegate {
 
     @objc private func closeTapped() { dismissAnimated(dy: mode == .mini ? 120 : -200) }
 
-    @objc private func cycleSleep() {
+    @objc func cycleSleep() {
         let steps = [0, 15, 30, 60, 90, 120]
         let i = steps.firstIndex(of: sleepMinutes) ?? 0
         sleepMinutes = steps[(i + 1) % steps.count]
@@ -644,6 +644,30 @@ final class PlayerView: UIView, UIGestureRecognizerDelegate {
 
     @objc private func onDoubleTap() {
         guard mode == .expanded else { return }
+        toggleZoom()
+    }
+
+    var isZoomed: Bool { video.playerLayer.videoGravity == .resizeAspectFill }
+    var sleepMinutesValue: Int { sleepMinutes }
+
+    func changeVolume(_ d: Float) {
+        player.isMuted = false
+        player.volume = max(0, min(1, player.volume + d))
+        showToastTag("Âm lượng \(Int((player.volume * 100).rounded()))%")
+    }
+
+    func toggleMute() {
+        player.isMuted.toggle()
+        showToastTag(player.isMuted ? "Đã tắt tiếng" : "Đã bật tiếng")
+    }
+
+    func showInfo() {
+        guard mode == .expanded else { return }
+        showControls(true)
+        showTag()
+    }
+
+    func toggleZoom() {
         let fill = video.playerLayer.videoGravity == .resizeAspect
         video.playerLayer.videoGravity = fill ? .resizeAspectFill : .resizeAspect
         UIImpactFeedbackGenerator(style: .light).impactOccurred()

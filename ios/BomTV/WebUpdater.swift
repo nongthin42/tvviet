@@ -17,6 +17,17 @@ final class WebUpdater {
     }
     var cachedURL: URL { dir.appendingPathComponent("index.html") }
     var bundledURL: URL { Bundle.main.url(forResource: "index", withExtension: "html")! }
+    /// Bản sao của giao diện đi kèm, đặt CHUNG thư mục với bản tải về: WKWebView chỉ đọc được
+    /// một thư mục, nên mọi trang phải nằm cùng chỗ thì lệnh nạp lại mới thành công.
+    var bundledCopyURL: URL { dir.appendingPathComponent("bundled.html") }
+
+    func prepare() {
+        try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        guard let src = try? Data(contentsOf: bundledURL) else { return }
+        if (try? Data(contentsOf: bundledCopyURL)) != src {
+            try? src.write(to: bundledCopyURL, options: .atomic)
+        }
+    }
 
     static func meta(_ html: String, _ name: String) -> Int {
         let pattern = "<meta name=\"\(name)\" content=\"(\\d+)\""
@@ -33,12 +44,13 @@ final class WebUpdater {
 
     /// Trang sẽ được nạp: bản đã tải về nếu mới hơn bản đi kèm và chưa bị đánh dấu lỗi.
     func pageURL() -> URL {
+        prepare()
         if fm.fileExists(atPath: cachedURL.path),
            !defaults.bool(forKey: "webBroken"),
            version(of: cachedURL) > version(of: bundledURL) {
             return cachedURL
         }
-        return bundledURL
+        return fm.fileExists(atPath: bundledCopyURL.path) ? bundledCopyURL : bundledURL
     }
 
     func markBroken() {

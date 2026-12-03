@@ -3,7 +3,7 @@ import WebKit
 
 /// Màn hình chính: giao diện chọn kênh (index.html trong WKWebView) + trình phát gốc nổi phía trên.
 final class MainViewController: UIViewController, WKScriptMessageHandlerWithReply, WKNavigationDelegate, PlayerViewDelegate {
-    static let nativeAPI = 3
+    static let nativeAPI = 4
 
     private var web: WKWebView!
     private let playerView = PlayerView(frame: .zero)
@@ -50,17 +50,37 @@ final class MainViewController: UIViewController, WKScriptMessageHandlerWithRepl
 
     private func loadPage() {
         let url = updater.pageURL()
-        loadedCached = url != updater.bundledURL
+        loadedCached = url == updater.cachedURL
         loadedWebVersion = updater.version(of: url)
-        web.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+        let readAccess = url == updater.bundledURL ? url.deletingLastPathComponent() : updater.dir
+        web.loadFileURL(url, allowingReadAccessTo: readAccess)
         readyTimer?.invalidate()
-        readyTimer = Timer.scheduledTimer(withTimeInterval: 12, repeats: false) { [weak self] _ in
+        readyTimer = Timer.scheduledTimer(withTimeInterval: 25, repeats: false) { [weak self] _ in
             guard let self = self, self.loadedCached else { return }
             // Bản giao diện tải về không khởi động được → quay về bản đi kèm.
             self.updater.markBroken()
             self.loadPage()
         }
     }
+
+    private func pageFailed() {
+        guard loadedCached else { return }
+        updater.markBroken()
+        loadPage()
+    }
+
+    private func isRealFailure(_ error: Error) -> Bool {
+        let e = error as NSError
+        // -999: bị hủy; 102: điều hướng bị chặn có chủ đích (mở link ngoài bằng Safari)
+        return !(e.code == NSURLErrorCancelled || (e.domain == "WebKitErrorDomain" && e.code == 102))
+    }
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        if isRealFailure(error) { pageFailed() }
+    }
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        if isRealFailure(error) { pageFailed() }
+    }
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { loadPage() }
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
@@ -162,6 +182,20 @@ final class MainViewController: UIViewController, WKScriptMessageHandlerWithRepl
         js("window.bomNative&&(bomNative.insets(0,0),bomNative.closed())")
     }
 
+    private func playerState() -> [String: Any] {
+        return [
+            "active": playerActive,
+            "mode": playerView.mode == .mini ? "mini" : "expanded",
+            "full": playerView.isFull,
+            "muted": playerView.player.isMuted,
+            "volume": Int((playerView.player.volume * 100).rounded()),
+            "sleep": playerView.sleepMinutesValue,
+            "zoom": playerView.isZoomed,
+            "playing": playerView.player.timeControlStatus != .paused,
+            "key": playerView.current?.key ?? "",
+        ]
+    }
+
     // MARK: - Cầu nối JavaScript
 
     private func js(_ code: String) {
@@ -236,6 +270,32 @@ final class MainViewController: UIViewController, WKScriptMessageHandlerWithRepl
                               time: body["nowTime"] as? String ?? "",
                               next: body["next"] as? String ?? "")
             replyHandler(true, nil)
+
+        case "ctl":
+            let cmd = body["cmd"] as? String ?? "state"
+            if cmd == "haptic" {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            } else if cmd != "state" && playerActive {
+                switch cmd {
+                case "next": playerView.step(1)
+                case "prev": playerView.step(-1)
+                case "volUp": playerView.changeVolume(0.1)
+                case "volDown": playerView.changeVolume(-0.1)
+                case "mute": playerView.toggleMute()
+                case "info": playerView.showInfo()
+                case "playPause": playerView.togglePlay()
+                case "zoom": playerView.toggleZoom()
+                case "sleep": playerView.cycleSleep()
+                case "pip": playerView.togglePiP()
+                case "full": rotate(toLandscape: !playerView.isFull)
+                case "mini": if playerView.mode != .mini { playerRequestMode(.mini) }
+                case "expand": if playerView.mode != .expanded { playerRequestMode(.expanded) }
+                case "close": playerView.dismissAnimated(dy: -200)
+                default: break
+                }
+                if cmd != "mini" && cmd != "expand" { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
+            }
+            replyHandler(playerState(), nil)
 
         case "favs":
             playerView.favorites = Set(body["favs"] as? [String] ?? [])
