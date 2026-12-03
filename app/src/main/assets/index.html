@@ -39,7 +39,7 @@ svg.i{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.9;
 .nv:focus::before{display:none}
 .side .sp{flex:1}
 /* ===== SHELL: HEAD / CONTENT / FOOT ===== */
-.shell{flex:1;display:flex;flex-direction:column;min-width:0;height:100vh}
+.shell{position:relative;flex:1;display:flex;flex-direction:column;min-width:0;height:100vh}
 .hd{flex:none;height:4.8rem;display:flex;align-items:center;padding:0 3rem 0 2rem;border-bottom:1px solid rgba(255,255,255,.06)}
 .hd h1{margin:0;font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
 .hd .crumb{margin-left:1rem;font-size:1rem;color:#97A0B3}
@@ -53,7 +53,8 @@ svg.i{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.9;
 .main{flex:1;position:relative;overflow:hidden}
 .page{position:absolute;top:0;left:0;right:0;bottom:0;display:none;overflow:hidden}
 .page.on{display:flex;flex-direction:column}
-.ft{flex:none;height:3.1rem;display:flex;align-items:center;padding:0 3rem 0 2rem;border-top:1px solid rgba(255,255,255,.06);background:#05060A;font-size:.88rem;color:#97A0B3;white-space:nowrap;overflow:hidden}
+.ft{position:absolute;left:0;right:0;bottom:0;z-index:20;height:3.4rem;display:flex;align-items:center;padding:.4rem 3rem 0 2rem;background:linear-gradient(0deg,rgba(5,6,10,.97),rgba(5,6,10,.88) 65%,rgba(5,6,10,0));font-size:.88rem;color:#97A0B3;white-space:nowrap;overflow:hidden;transition:opacity .45s,transform .45s}
+.ft.hide{opacity:0;transform:translateY(100%)}
 .ft .k{display:flex;align-items:center;margin-right:1.8rem}
 .kc{display:inline-flex;align-items:center;justify-content:center;min-width:1.6rem;height:1.45rem;padding:0 .4rem;border-radius:.35rem;background:#222838;color:#fff;font-weight:700;font-size:.78rem;margin-right:.5rem}
 .ft .sp{flex:1}
@@ -74,7 +75,16 @@ svg.i{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.9;
 .btn:focus{background:#F3F5FA;color:#0B0D12;transform:scale(1.06);box-shadow:0 .8rem 2rem rgba(0,0,0,.5)}
 .btn.on svg{fill:#FFC53D;stroke:#FFC53D}
 .btn:focus.on svg{fill:#E0A100;stroke:#E0A100}
-.hero .big{position:relative;width:12rem;height:12rem;flex:none;margin-left:2rem;margin-right:3rem}
+.hero .big{position:relative;width:12rem;height:12rem;flex:none;margin-left:2rem;margin-right:3rem;transition:width .3s}
+.hero .big .hl{width:100%;height:100%}
+.hero .big.pv{width:21.3rem}
+.hero .big.pv .hl{visibility:hidden}
+.pvw{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:1.2rem;overflow:hidden;background:#000;opacity:0;pointer-events:none;transition:opacity .4s;box-shadow:0 2rem 5rem rgba(0,0,0,.6),0 0 7rem var(--glow,rgba(242,140,24,.35))}
+.hero .big.pv .pvw{opacity:1}
+.pvw video{width:100%;height:100%;object-fit:cover;display:block}
+.pvw .ld{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center}
+.hero .big.ok .pvw .ld{display:none}
+.pvw .tag{position:absolute;left:.7rem;top:.7rem;padding:.15rem .55rem;border-radius:.4rem;background:rgba(230,40,40,.92);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.05em}
 .lg{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:22%;color:#fff;font-weight:800;letter-spacing:-.02em;text-align:center;line-height:1}
 .lg img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;padding:13%;background:#fff}
 .hero .big .lg{width:100%;height:100%;font-size:2.4rem;box-shadow:0 2rem 5rem rgba(0,0,0,.6),0 0 7rem var(--glow,rgba(242,140,24,.35));transition:box-shadow .35s}
@@ -296,7 +306,7 @@ svg.i{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.9;
       <div class="btn f" tabindex="-1" id="hSch" data-fid="hero:sch" style="display:none"><span data-i="cal"></span>Lịch phát sóng</div>
      </div>
     </div>
-    <div class="big" id="hLogo"></div>
+    <div class="big" id="hBig"><div class="hl" id="hLogo"></div><div class="pvw"><video id="pv" muted playsinline></video><div class="ld"><div class="ring"></div></div><span class="tag">● TRỰC TIẾP</span></div></div>
    </div>
    <div class="vs" id="rows"></div>
   </section>
@@ -428,14 +438,11 @@ svg.i{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.9;
  </main>
 
  <!-- CHÂN TRANG -->
- <footer class="ft">
+ <footer class="ft" id="ft">
   <span class="k"><span class="kc">▲▼◀▶</span>Di chuyển</span>
-  <span class="k"><span class="kc">OK</span>Chọn</span>
   <span class="k"><span class="kc">Giữ OK</span>Thêm/bỏ yêu thích</span>
-  <span class="k"><span class="kc">0–9</span>Gõ số kênh</span>
-  <span class="k"><span class="kc">↩</span>Quay lại</span>
   <span class="sp"></span>
-  <span id="fstat">Đang tải…</span><span class="devs"><svg aria-hidden="true"><use href="#drLogo"/></svg>Phát triển bởi <b>dRagon studio</b></span>
+  <span id="fstat" hidden></span><span class="devs"><svg aria-hidden="true"><use href="#drLogo"/></svg>Phát triển bởi <b>dRagon studio</b></span>
  </footer>
 </div>
 
@@ -611,7 +618,7 @@ function renderHome(){
  var it=vis().filter(function(c){return c.prov==='intl'});if(it.length)h+=rowHTML('intl','Thể thao quốc tế',it.length+' kênh · bóng đá, tennis, đua xe…',it,'#5AC8FA','go:sport');
  ['Thể thao','Tin tức','Thiếu nhi','Phim'].forEach(function(cat){var r=v.filter(function(c){return c.cats.indexOf(cat)>=0});if(r.length>1)h+=rowHTML('c:'+cat,cat,r.length+' kênh',r,'#F28C18','c:'+cat)});
  $('rows').innerHTML=h;
- if(!st.hero||!byKey(st.hero.key))setHero(rec[0]||v[0]);else setHero(byKey(st.hero.key));
+ if(!st.hero||!byKey(st.hero.key))setHero(v.filter(function(c){return /^vtv\s?1(?!\d)/i.test(c.name)})[0]||rec[0]||v[0]);else setHero(byKey(st.hero.key));
 }
 function setHero(c){
  if(!c)return;st.hero=c;var p=prov(c.prov);
@@ -623,7 +630,22 @@ function setHero(c){
  $('hLogo').style.setProperty('--glow',p.g);$('hLogo').innerHTML='<div class="lg" style="'+bgOf(c)+'">'+esc(short(c.name))+img(c)+'</div>';
  var f=isFav(c);$('hFav').classList.toggle('on',f);$('hFavT').textContent=f?'Đã yêu thích':'Yêu thích';
  heroNow(c);
+ pvFor(c);
 }
+/* Cửa sổ xem trước trên Trang chủ (tắt tiếng; lỗi thì hiện lại logo kênh) */
+var pv=$('pv'),pvH=null,pvT,pvTO,pvKey='',pvBad={};
+function pvStop(){clearTimeout(pvT);clearTimeout(pvTO);if(pvH){try{pvH.destroy()}catch(e){}pvH=null}pv.removeAttribute('src');try{pv.load()}catch(e){}pvKey='';$('hBig').classList.remove('pv','ok')}
+function pvFor(c){clearTimeout(pvT);if(!c||st.page!=='home'||$('wp').classList.contains('on')||pvBad[c.key])return;if(c.key===pvKey)return;pvT=setTimeout(function(){pvStart(c)},pvKey?1500:600)}
+function pvFail(k){pvBad[k]=1;if(pvKey===k)pvStop()}
+function pvStart(c){
+ pvStop();pvKey=c.key;var k=c.key;$('hBig').classList.add('pv');
+ pvTO=setTimeout(function(){if(pvKey===k&&pv.readyState<3)pvFail(k)},15000);
+ if(window.MediaSource)loadHls().then(function(){if(pvKey!==k)return;if(!window.Hls||!Hls.isSupported()){pvNative(c);return}pvH=new Hls({maxBufferLength:8,capLevelToPlayerSize:true});pvH.loadSource(c.url);pvH.attachMedia(pv);pvH.on(Hls.Events.ERROR,function(e,d){if(d.fatal)pvFail(k)});pv.play().catch(function(){})},function(){if(pvKey===k)pvNative(c)});
+ else pvNative(c);
+}
+function pvNative(c){if(!pv.canPlayType('application/vnd.apple.mpegurl')){pvFail(c.key);return}pv.src=c.url;pv.play().catch(function(){})}
+pv.addEventListener('playing',function(){clearTimeout(pvTO);if(pvKey)$('hBig').classList.add('ok')});
+pv.addEventListener('error',function(){if(pvKey&&!pvH&&pv.getAttribute('src'))pvFail(pvKey)});
 function renderList(){
  var v=vn(),d=[{k:'all',l:'Tất cả',n:v.length}];
  PROV.forEach(function(p){var n=v.filter(function(c){return c.prov===p.k}).length;if(n)d.push({k:'p:'+p.k,l:p.l,n:n})});
@@ -684,7 +706,7 @@ function renderAll(){var f=curFid();byFid={};renderHome();renderList();renderSpo
 /* ---------- Điều hướng trang ---------- */
 var TITLES={sport:'Thể thao',home:'Trang chủ',search:'Tìm kiếm',list:'Tất cả kênh',fav:'Kênh yêu thích',set:'Cài đặt'};
 function show(p,noFocus){
- st.page=p;
+ st.page=p;if(p!=='home')pvStop();else if(st.hero)pvFor(st.hero);
  [].forEach.call(document.querySelectorAll('.page'),function(e){e.classList.toggle('on',e.id==='pg-'+p)});
  [].forEach.call(document.querySelectorAll('.nv'),function(e){e.classList.toggle('cur',e.getAttribute('data-go')===p)});
  $('ptitle').textContent=TITLES[p];
@@ -769,7 +791,7 @@ function move(dir){
 
 /* ---------- Phát kênh ---------- */
 function play(c,silentRecent){
- if(!c)return;st.cur=c;
+ if(!c)return;st.cur=c;pvStop();
  st.recent=[c.key].concat(st.recent.filter(function(k){return k!==c.key})).slice(0,20);S.set('recent',st.recent);S.set('last',c.key);
  var all=vis(),idx=all.indexOf(c);if(idx<0){all=st.all;idx=all.indexOf(c)}
  if(AND&&AND.play){
@@ -783,7 +805,7 @@ window.tvSync=function(fav,played){
  if(played&&played.length){st.recent=played.concat(st.recent.filter(function(k){return played.indexOf(k)<0})).slice(0,20);S.set('recent',st.recent);S.set('last',played[0]);st.cur=byKey(played[0])||st.cur}
  renderAll();var el=findFid(lastFid[st.page]);if(el)focus(el);else focusDefault();
 };
-window.tvResume=function(){var el=findFid(lastFid[st.page]);if(el)focus(el,true);else focusDefault()};
+window.tvResume=function(){var el=findFid(lastFid[st.page]);if(el)focus(el,true);else focusDefault();if(st.page==='home'&&st.hero)pvFor(st.hero)};
 
 /* Trình phát dự phòng khi chạy trên trình duyệt (không có ứng dụng Android) */
 var v=$('v'),hls=null,hlsP=null,osdT,tmo;
@@ -800,7 +822,7 @@ function webPlay(c){
 }
 v.addEventListener('playing',function(){clearTimeout(tmo);wMsg('')});
 function webStep(d){var a=vis(),i=a.indexOf(st.cur);var c=a[(i+d+a.length)%a.length];play(c)}
-function webClose(){wStop();$('wp').classList.remove('on');renderAll();focusDefault()}
+function webClose(){wStop();$('wp').classList.remove('on');renderAll();focusDefault();if(st.page==='home'&&st.hero)pvFor(st.hero)}
 
 /* ---------- Gõ số kênh ---------- */
 var numBuf='',numT;
@@ -856,6 +878,8 @@ function activate(el){
 var dlgFrom=null;
 var dlgOk=null;
 function openDlg(o){o=o||{t:'Thoát Bờm TV?',m:'Bạn có muốn đóng ứng dụng không?',ok:'Thoát',no:'Ở lại',onOk:exitApp};dlgOk=o.onOk;$('dT').textContent=o.t;$('dM').textContent=o.m;$('dOk').textContent=o.ok;$('dNo').textContent=o.no;if(!$('dlg').classList.contains('on'))dlgFrom=curFid();$('dlg').classList.add('on');focus($('dOk'))}
+var ftT;function showFt(){var f=$('ft');if(!f)return;f.classList.remove('hide');clearTimeout(ftT);ftT=setTimeout(function(){f.classList.add('hide')},5000)}
+showFt();document.addEventListener('keydown',showFt,true);
 function exitApp(){if(AND&&AND.exit)AND.exit();else toast('Đóng tab trình duyệt để thoát')}
 function closeDlg(){$('dlg').classList.remove('on');var e=findFid(dlgFrom);if(e)focus(e);else focusDefault()}
 function tvBack(){
