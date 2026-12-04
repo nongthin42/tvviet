@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0C10">
-<meta name="bom-web-version" content="9">
+<meta name="bom-web-version" content="10">
 <meta name="bom-native-min" content="4">
 <meta name="author" content="dRagon studio">
 <title>Bờm TV</title>
@@ -269,7 +269,7 @@ body.ctl #pg-ctl .rc{margin:0;width:min(340px,calc(100vw - 32px));transform-orig
 .sheet .btn{width:100%;height:48px;margin-top:8px;font-size:16px}
 .credit{text-align:center;color:#6B7282;font-size:12.5px;margin:18px 0 24px}
 .credit b{color:#C9CED9}
-.devb{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 0 6px}.devb svg{width:44px;height:44px;flex:none}.devb .t{display:flex;flex-direction:column;line-height:1.15;text-align:left}.devb small{font-size:12px;color:#8A91A2}.devb strong{font-size:18px;font-weight:900;letter-spacing:.01em;background:linear-gradient(90deg,#1FA655,#5EE87F);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:ui-rounded,-apple-system,system-ui,sans-serif}.devc{text-align:center;font-size:11px;color:#5D6577;margin:0 0 24px}
+.devb{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 0 26px}.devb svg{width:30px;height:30px;flex:none}.devb .t{display:flex;flex-direction:column;line-height:1.15;text-align:left}.devb small{font-size:10.5px;color:#8A91A2}.devb strong{font-size:14px;font-weight:900;letter-spacing:.01em;font-family:ui-rounded,-apple-system,system-ui,sans-serif}.devb .dr{background:linear-gradient(90deg,#14A44D,#5EE87F 60%,#B4F7A6);-webkit-background-clip:text;background-clip:text;color:transparent}.devb .so{color:#F28C18}.devc{text-align:center;font-size:11px;color:#5D6577;margin:0 0 24px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -366,19 +366,25 @@ body.ctl #pg-ctl .rc{margin:0;width:min(340px,calc(100vw - 32px));transform-orig
     <button data-rc="pip" class="c3"><i></i>PiP</button>
     <button data-rc="full" class="c4"><i></i>Toàn màn</button>
    </div>
-   <p class="brand">Bờm TV · <b>dRagon studio</b></p>
   </div>
  </div>
  <div class="page" id="pg-set">
-  <div class="wrap"><div class="seg" id="seg"><button data-seg="src" class="on">Nguồn kênh</button><button data-seg="sport">Nguồn thể thao</button><button data-seg="app">Ứng dụng</button></div></div>
+  <div class="wrap"><div class="seg" id="seg"><button data-seg="src" class="on">Nguồn kênh</button><button data-seg="app">Ứng dụng</button></div></div>
 
   <div class="sub on" id="seg-src">
-   <p class="gh">NGUỒN KÊNH VIỆT NAM (M3U)</p>
+   <p class="gh">NGUỒN KÊNH</p>
    <div class="wrap"><div class="group">
-    <div class="field"><input type="url" id="url" inputmode="url" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Link M3U Việt Nam">
-     <div class="btns"><button class="btn pri" id="save"><span data-i="refresh"></span>Lưu &amp; cập nhật</button><button class="btn" id="reset">Mặc định</button></div></div>
+    <div class="kv"><span>Nguồn mặc định</span><span id="srcInfo" style="color:var(--sub)">—</span></div>
+    <div class="field"><div class="btns"><button class="btn pri" id="save"><span data-i="refresh"></span>Tải lại danh sách kênh</button></div></div>
    </div></div>
-   <p class="note">Khi nguồn đổi link, dán link mới vào đây rồi chọn “Lưu &amp; cập nhật”.</p>
+   <p class="gh">NGUỒN BỔ SUNG</p>
+   <div class="wrap"><div class="group" id="slist"></div></div>
+   <div class="wrap" style="margin-top:10px"><div class="group"><div class="field">
+    <input type="text" id="sname" placeholder="Tên nguồn (không bắt buộc)" autocomplete="off" aria-label="Tên nguồn">
+    <input type="url" id="surl" inputmode="url" placeholder="https://…/playlist.m3u" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Link M3U bổ sung">
+    <div class="btns"><button class="btn pri" id="sadd"><span data-i="plus"></span>Thêm nguồn</button></div>
+   </div></div></div>
+   <p class="note">Kênh từ nguồn bổ sung được gộp vào danh sách kênh. Bật/tắt bằng công tắc, chạm thùng rác 2 lần để xóa.</p>
    <p class="gh">LỊCH PHÁT SÓNG (EPG)</p>
    <div class="wrap"><div class="group">
     <div class="field"><input type="url" id="eurl" inputmode="url" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Link lịch phát sóng (XMLTV .xml hoặc JSON)" aria-label="Link lịch phát sóng">
@@ -389,36 +395,21 @@ body.ctl #pg-ctl .rc{margin:0;width:min(340px,calc(100vw - 32px));transform-orig
    <p class="gh">HIỂN THỊ &amp; PHÁT</p>
    <div class="wrap"><div class="group">
     <div class="kv"><label for="geo">Ẩn kênh giới hạn khu vực</label><input type="checkbox" class="sw" id="geo"></div>
-    <div class="kv"><label for="auto">Tự phát kênh xem gần nhất khi mở</label><input type="checkbox" class="sw" id="auto"></div>
    </div></div>
-  </div>
-
-  <div class="sub" id="seg-sport">
-   <p class="gh">CÁC NGUỒN THỂ THAO (M3U)</p>
-   <div class="wrap"><div class="group" id="slist"></div></div>
-   <p class="note">Bật/tắt từng nguồn bằng công tắc. Kênh từ các nguồn này hiện ở tab Thể thao, lọc được theo quốc gia.</p>
-   <p class="gh">THÊM NGUỒN MỚI</p>
-   <div class="wrap"><div class="group"><div class="field">
-    <input type="text" id="sname" placeholder="Tên nguồn (không bắt buộc)" autocomplete="off" aria-label="Tên nguồn">
-    <input type="url" id="surl" inputmode="url" placeholder="https://…/playlist.m3u" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Link M3U thể thao">
-    <div class="btns"><button class="btn pri" id="sadd"><span data-i="plus"></span>Thêm nguồn</button><button class="btn" id="sdef">Khôi phục mặc định</button></div>
-   </div></div></div>
   </div>
 
   <div class="sub" id="seg-app">
    <p class="gh">ỨNG DỤNG</p>
    <div class="wrap"><div class="group">
     <div class="kv"><span>Phiên bản ứng dụng</span><span id="iVer">—</span></div>
-    <div class="kv"><span>Phát triển bởi</span><span style="color:var(--acc2);font-weight:700">dRagon studio</span></div>
     <div class="kv"><span>Số kênh</span><span id="iCount">—</span></div>
     <div class="kv"><span>Cập nhật danh sách</span><span id="iAt">—</span></div>
     <div class="field"><div class="btns"><button class="btn pri" id="chk"><span data-i="refresh"></span>Kiểm tra cập nhật</button></div><span id="updMsg" style="font-size:14px;color:var(--sub)"></span></div>
    </div></div>
    <p class="gh">DỮ LIỆU</p>
    <div class="wrap"><div class="group"><div class="field"><div class="btns"><button class="btn dan" id="clrR"><span data-i="trash"></span><span>Xóa lịch sử</span></button><button class="btn dan" id="clrF"><span data-i="trash"></span><span>Xóa yêu thích</span></button></div></div></div></div>
-   <p class="note" style="margin-bottom:20px">Kênh lấy từ danh sách công khai của iptv-org. Một số kênh có thể ngừng phát hoặc bị giới hạn khu vực. Mẹo: giữ lâu vào một kênh để thêm/bỏ yêu thích; trên video vuốt ← → để đổi kênh, vuốt ↓ để thu nhỏ, chạm 2 lần để phóng to.</p>
-   <div class="devb"><svg role="img" aria-label="dRagon studio"><use href="#drLogo"/></svg><div class="t"><small>Phát triển bởi</small><strong>dRagon studio</strong></div></div>
-   <p class="devc">Bờm TV · © 2026 dRagon studio</p>
+   <p class="note" style="margin-bottom:20px">Một số kênh có thể ngừng phát hoặc bị giới hạn khu vực. Mẹo: giữ lâu vào một kênh để thêm/bỏ yêu thích; trên video vuốt ← → để đổi kênh, vuốt ↓ để thu nhỏ, chạm 2 lần để phóng to.</p>
+   <div class="devb"><svg role="img" aria-label="dRagon studio"><use href="#drLogo"/></svg><div class="t"><small>Phát triển bởi</small><strong><span class="dr">dRagon</span> <span class="so">studio</span></strong></div></div>
   </div>
  </div>
 </main>
@@ -438,7 +429,7 @@ body.ctl #pg-ctl .rc{margin:0;width:min(340px,calc(100vw - 32px));transform-orig
 <script>
 (function(){
 var DEF='https://iptv-org.github.io/iptv/countries/vn.m3u',SPORT_DEF='https://iptv-org.github.io/iptv/categories/sports.m3u',REPO='nongthin42/tvviet';
-var WEBV=7;
+var WEBV=+((document.querySelector('meta[name=bom-web-version]')||{}).content)||10;
 var NAT=window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.native?webkit.messageHandlers.native:null;
 var ICONS={
  power:'<path d="M12 3.5v8"/><path d="M7.2 6.6a7.5 7.5 0 1 0 9.6 0"/>',mute:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',vol:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/>',list:'<path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20"/><circle cx="4.6" cy="6.5" r=".9" fill="currentColor"/><circle cx="4.6" cy="12" r=".9" fill="currentColor"/><circle cx="4.6" cy="17.5" r=".9" fill="currentColor"/>',up:'<path d="M6 14.5l6-6 6 6"/>',down:'<path d="M6 9.5l6 6 6-6"/>',left:'<path d="M14.5 6l-6 6 6 6"/>',right:'<path d="M9.5 6l6 6-6 6"/>',chup:'<path d="M6 14.5l6-6 6 6"/>',chdn:'<path d="M6 9.5l6 6 6-6"/>',recall:'<path d="M9 7H4.5V2.5"/><path d="M4.8 7A8 8 0 1 1 4 12"/>',mini:'<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 14.5h18"/>',back:'<path d="M9 5.5h10.5a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5.5-6.5z"/><path d="M11.5 9.5l5 5M16.5 9.5l-5 5"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',remote:'<rect x="7" y="2.5" width="10" height="19" rx="3.5"/><circle cx="12" cy="9" r="2.4"/><path d="M10 14.5h.01M14 14.5h.01M10 17.5h.01M14 17.5h.01"/>',
@@ -505,7 +496,7 @@ function build(cur,url){
  return {id:cur.a['tvg-id']||'',key:name+'|'+q,name:name,q:q,cats:cats,prov:pk,logo:logo,url:url,geo:flags.some(function(f){return /geo/i.test(f)}),n247:flags.some(function(f){return /24\/7/.test(f)})};
 }
 function combine(t,sp){
- var a=parseM3U(t),urls={};a.forEach(function(c){urls[c.url]=1});
+ var a=parseM3U(t),urls={};a=a.filter(function(c){if(urls[c.url])return false;urls[c.url]=1;return true});a.forEach(function(c,i){c.num=i+1});
  var b=[];
  (Array.isArray(sp)?sp:[sp]).filter(Boolean).forEach(function(txt){parseM3U(txt).forEach(function(c){if(urls[c.url])return;urls[c.url]=1;c.prov='intl';c.cats=['Thể thao'];c.cc=ccOf(c);c.key='S:'+c.key;b.push(c)})});
  b.sort(function(x,y){return x.cc.localeCompare(y.cc)||x.name.localeCompare(y.name,'vi',{numeric:true,sensitivity:'base'})});
@@ -517,6 +508,7 @@ function combine(t,sp){
 var st={all:[],at:0,tab:'home',filter:'all',sf:'all',q:'',cur:null,queue:[],fav:S.get('fav',[]),recent:S.get('recent',[]),geo:S.get('geo',false),auto:S.get('auto',false)};
 var lists={},loadErr='',sportLimit=60;
 function sportSrcs(){var a=S.get('sports',null);if(!a){a=[{n:'iptv-org · Thể thao quốc tế',u:S.get('surl',SPORT_DEF),on:S.get('spOn',true)}];S.set('sports',a)}return a}
+function extraSrcs(){return S.get('extra',[])}
 function anySport(){return sportSrcs().some(function(x){return x.on})}
 function vis(){return st.all.filter(function(c){return !(st.geo&&c.geo)})}
 function vn(){return vis().filter(function(c){return c.prov!=='intl'})}
@@ -618,6 +610,12 @@ function renderRemote(){
  var zm=$('rcZoom');if(zm)zm.classList.toggle('on',!!rs.zoom);
  var sl=$('rcSleep');if(sl)sl.classList.toggle('on',!!rs.sleep);
 }
+var started=false;
+function autoStart(){
+ if(started||!st.all.length)return;started=true;
+ function go(){if(st.cur)return;var v=vis().filter(function(c){return c.prov==='vtv'});if(!v.length)v=vis();if(v.length)play(v[Math.floor(Math.random()*v.length)])}
+ if(NAT)ctl('state').then(function(r){if(!(r&&r.active))go()});else go();
+}
 function rcStart(c){if(!c)return;play(c);if(NAT)setTimeout(function(){if(st.tab==='ctl')ctl('expand')},700)}
 function fitRemote(){var p=$('pg-ctl'),r=$('rc');if(!p||!r||st.tab!=='ctl')return;r.style.transform='';var k=Math.min(1,(p.clientHeight-16)/r.offsetHeight,(p.clientWidth-16)/r.offsetWidth);r.style.transform=k<1?'scale('+k.toFixed(3)+')':''}
 window.addEventListener('resize',function(){setTimeout(fitRemote,60)});
@@ -710,8 +708,9 @@ function renderInfo(){
  var ni=vis().filter(function(c){return c.prov==='intl'}).length;
  $('iCount').textContent=st.all.length?(vis().length-ni)+' kênh VN'+(ni?' + '+ni+' thể thao QT':''):'—';
  $('iAt').textContent=st.at?fmt(st.at):'—';
- $('geo').checked=st.geo;$('auto').checked=st.auto;
- $('slist').innerHTML=sportSrcs().map(function(x,i){return '<div class="srow"><input type="checkbox" class="sw" data-son="'+i+'"'+(x.on?' checked':'')+' aria-label="Bật nguồn"><div class="t"><b>'+esc(x.n||'Nguồn '+(i+1))+'</b><small>'+esc(x.u)+'</small></div><button class="del" data-sdel="'+i+'" aria-label="Xóa nguồn">'+ic('trash')+'</button></div>'}).join('')||'<div class="kv"><span>Chưa có nguồn nào</span></div>';
+ $('geo').checked=st.geo;
+ $('srcInfo').textContent=st.all.length?'Đang dùng · '+(vis().filter(function(c){return c.prov!=='intl'}).length)+' kênh':'—';
+ $('slist').innerHTML=extraSrcs().map(function(x,i){return '<div class="srow"><input type="checkbox" class="sw" data-son="'+i+'"'+(x.on?' checked':'')+' aria-label="Bật nguồn"><div class="t"><b>'+esc(x.n||'Nguồn '+(i+1))+'</b><small>'+esc(x.u)+'</small></div><button class="del" data-sdel="'+i+'" aria-label="Xóa nguồn">'+ic('trash')+'</button></div>'}).join('')||'<div class="kv"><span style="color:var(--sub)">Chưa có nguồn bổ sung</span></div>';
 }
 function renderNp(){
  var c=st.cur;if(!c)return;
@@ -802,7 +801,7 @@ document.addEventListener('click',function(e){
  var t=e.target.closest('[data-fav],[data-k],[data-tab],[data-go],[data-more],[data-chip],[data-schip],[data-reload],[data-sportmore],[data-srcset],[data-sdel],[data-schedall]');if(!t)return;
  if(t.hasAttribute('data-schedall')){schedAll=true;renderSched();return}
  if(t.hasAttribute('data-srcset')){showSeg('sport');scrollMem.set=0;show('set');return}
- if(t.hasAttribute('data-sdel')){var a=sportSrcs(),i=+t.getAttribute('data-sdel');if(t.getAttribute('data-armed')){a.splice(i,1);S.set('sports',a);renderInfo();load(true)}else{t.setAttribute('data-armed','1');toast('Chạm thùng rác lần nữa để xóa nguồn');setTimeout(function(){t.removeAttribute('data-armed')},3000)}return}
+ if(t.hasAttribute('data-sdel')){var a=extraSrcs(),i=+t.getAttribute('data-sdel');if(t.getAttribute('data-armed')){a.splice(i,1);S.set('extra',a);renderInfo();load(true)}else{t.setAttribute('data-armed','1');toast('Chạm thùng rác lần nữa để xóa nguồn');setTimeout(function(){t.removeAttribute('data-armed')},3000)}return}
  if(lpFired&&t.getAttribute('data-k')){lpFired=false;return}
  if(t.hasAttribute('data-fav')){e.stopPropagation();toggleFav(byKey(t.getAttribute('data-fav')));return}
  if(t.hasAttribute('data-k')){play(byKey(t.getAttribute('data-k')),t.getAttribute('data-list'));return}
@@ -855,18 +854,15 @@ $('watch').addEventListener('click',function(e){if(isMini()&&!e.target.closest('
  g.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
 })();
 var okUrl=function(u){return /^https?:\/\/\S+$/i.test(u)};
-$('url').value=S.get('url',DEF);$('eurl').value=S.get('epgUrl','');
+$('eurl').value=S.get('epgUrl','');
 $('esave').onclick=function(){var u=$('eurl').value.trim();if(u&&!okUrl(u))return toast('Link không hợp lệ — cần bắt đầu bằng http:// hoặc https://');S.set('epgUrl',u);loadEpg(true)};
 $('ereset').onclick=function(){$('eurl').value='';S.set('epgUrl','');loadEpg(true)};
-$('save').onclick=function(){var u=$('url').value.trim();if(!okUrl(u))return toast('Link không hợp lệ — cần bắt đầu bằng http:// hoặc https://');S.set('url',u);load(true)};
-$('reset').onclick=function(){$('url').value=DEF;S.set('url',DEF);load(true)};
-$('sadd').onclick=function(){var u=$('surl').value.trim(),n=$('sname').value.trim();if(!okUrl(u))return toast('Link không hợp lệ — cần bắt đầu bằng http:// hoặc https://');var a=sportSrcs();if(a.some(function(x){return x.u===u}))return toast('Nguồn này đã có trong danh sách');a.push({n:n||u.replace(/^https?:\/\//,'').split('/')[0],u:u,on:true});S.set('sports',a);$('surl').value='';$('sname').value='';renderInfo();load(true)};
-$('sdef').onclick=function(){S.set('sports',[{n:'iptv-org · Thể thao quốc tế',u:SPORT_DEF,on:true}]);renderInfo();load(true)};
-document.addEventListener('change',function(e){var i=e.target.getAttribute&&e.target.getAttribute('data-son');if(i==null)return;var a=sportSrcs();a[+i].on=e.target.checked;S.set('sports',a);load(true)});
+$('save').onclick=function(){load(true)};
+$('sadd').onclick=function(){var u=$('surl').value.trim(),n=$('sname').value.trim();if(!okUrl(u))return toast('Link không hợp lệ — cần bắt đầu bằng http:// hoặc https://');var a=extraSrcs();if(u===DEF||a.some(function(x){return x.u===u}))return toast('Nguồn này đã có trong danh sách');a.push({n:n||u.replace(/^https?:\/\//,'').split('/')[0],u:u,on:true});S.set('extra',a);$('surl').value='';$('sname').value='';renderInfo();load(true)};
+document.addEventListener('change',function(e){var i=e.target.getAttribute&&e.target.getAttribute('data-son');if(i==null)return;var a=extraSrcs();a[+i].on=e.target.checked;S.set('extra',a);load(true)});
 function showSeg(k){[].forEach.call(document.querySelectorAll('#seg button'),function(b){b.classList.toggle('on',b.getAttribute('data-seg')===k)});[].forEach.call(document.querySelectorAll('.sub'),function(x){x.classList.toggle('on',x.id==='seg-'+k)});S.set('seg',k)}
 $('seg').addEventListener('click',function(e){var b=e.target.closest('[data-seg]');if(b){showSeg(b.getAttribute('data-seg'));window.scrollTo(0,0)}});
-showSeg(S.get('seg','src'));$('geo').onchange=function(e){st.geo=e.target.checked;S.set('geo',st.geo);renderAll()};
-$('auto').onchange=function(e){st.auto=e.target.checked;S.set('auto',st.auto)};
+showSeg(S.get('seg','src')==='app'?'app':'src');$('geo').onchange=function(e){st.geo=e.target.checked;S.set('geo',st.geo);renderAll()};
 function confirm2(id,fn){var b=$(id),lb=b.lastElementChild,label=lb.textContent,armed=0,t;b.onclick=function(){if(!armed){armed=1;lb.textContent='Chạm lần nữa để xóa';t=setTimeout(function(){armed=0;lb.textContent=label},3000);return}clearTimeout(t);armed=0;lb.textContent=label;fn()}}
 confirm2('clrR',function(){st.recent=[];S.set('recent',[]);renderAll();toast('Đã xóa lịch sử xem')});
 confirm2('clrF',function(){st.fav=[];S.set('fav',[]);renderAll();toast('Đã xóa danh sách yêu thích')});
@@ -881,11 +877,11 @@ function errMsg(e){var m=String(e&&e.message||e);return /fetch|network|load|offl
 var busy=false;
 function load(manual){
  if(busy)return;busy=true;$('refresh').classList.add('spin');
- var url=S.get('url',DEF),srcs=sportSrcs().filter(function(x){return x.on});
- Promise.all([getText(url)].concat(srcs.map(function(x){return getText(x.u).catch(function(){return null})}))).then(function(r){
+ var ex=extraSrcs().filter(function(x){return x.on}),srcs=sportSrcs().filter(function(x){return x.on});
+ Promise.all([getText(DEF).then(function(t){return Promise.all(ex.map(function(x){return getText(x.u).catch(function(){return ''})})).then(function(xs){return [t].concat(xs).join('\n')})})].concat(srcs.map(function(x){return getText(x.u).catch(function(){return null})}))).then(function(r){
   var sp=r.slice(1),list=combine(r[0],sp);if(!list.length)throw new Error('Link không chứa kênh nào (có phải file M3U?)');
   S.set('cache',{t:r[0],at:Date.now()});try{localStorage.removeItem('bom.scache')}catch(e){}S.set('scache',sp.filter(Boolean));
-  st.all=list;st.at=Date.now();loadErr='';if(st.cur)st.cur=byKey(st.cur.key)||st.cur;renderAll();
+  st.all=list;st.at=Date.now();loadErr='';if(st.cur)st.cur=byKey(st.cur.key)||st.cur;renderAll();autoStart();
   var bad=sp.filter(function(x){return !x}).length;
   if(manual)toast('Đã cập nhật '+list.length+' kênh'+(bad?' ('+bad+' nguồn thể thao chưa tải được)':''));
  }).catch(function(e){var m=errMsg(e);if(!st.all.length){loadErr=m;renderAll()}else toast('Không cập nhật được: '+m)}).then(function(){busy=false;$('refresh').classList.remove('spin')});
@@ -934,7 +930,7 @@ else $('iVer').textContent='Bản web · cập nhật '+WEBV;
 var cache=S.get('cache',null),sc=S.get('scache',null);
 if(cache&&cache.t){try{st.all=combine(cache.t,sc?(Array.isArray(sc)?sc:[sc.t]):null);st.at=cache.at}catch(e){}}
 renderAll();show(['home','list','sport','fav','ctl','set'].indexOf(S.get('tab','home'))>=0?S.get('tab','home'):'home');
-if(st.auto&&st.all.length){var lc=byKey(S.get('last',''));if(lc)play(lc)}
+if(st.all.length)setTimeout(autoStart,NAT?600:0);
 load(false);
 loadEpg();setInterval(refreshEpg,60000);setInterval(loadEpg,3*3600000);
 if(NAT)NAT.postMessage({action:'ready',web:WEBV}).catch(function(){});
