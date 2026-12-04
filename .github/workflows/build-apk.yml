@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths-ignore:
       - 'ios/**'
+      - 'phone/**'
+      - '.github/workflows/build-phone.yml'
       - '.github/workflows/build-ios.yml'
       - '**.md'
       - 'tools/**'
@@ -51,7 +53,7 @@ jobs:
           echo "::notice::Đã có khóa ký cố định"
 
       - name: Đóng gói APK
-        run: gradle assembleRelease -Pvc=${{ github.run_number }} --no-daemon --stacktrace
+        run: gradle :app:assembleRelease -Pvc=${{ github.run_number }} --no-daemon --stacktrace
 
       - name: Đổi tên file
         run: cp app/build/outputs/apk/release/app-release.apk BomTV.apk

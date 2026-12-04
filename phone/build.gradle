@@ -1,0 +1,73 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Bờm TV cho điện thoại Android: giao diện dùng chung với bản iOS (ios/BomTV/index.html).
+def vc = (project.findProperty('vc') ?: '1').toString().toInteger()
+
+def webOut = layout.buildDirectory.dir('generated/bomweb')
+tasks.register('copyWeb', Copy) {
+    from('../ios/BomTV') { include 'index.html' }
+    into webOut
+}
+preBuild.dependsOn 'copyWeb'
+
+android {
+    namespace 'vn.bomtv.phone'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'vn.bomtv.phone'
+        minSdk 21
+        targetSdk 34
+        versionCode vc
+        versionName "1.${vc}"
+    }
+
+    sourceSets {
+        main.assets.srcDirs += [webOut.get().asFile]
+    }
+
+    // Dùng chung khóa ký cố định với bản tivi (giải mã từ GitHub Secrets khi build).
+    def ks = file('../app/bomtv-release.jks')
+    signingConfigs {
+        release {
+            if (ks.exists()) {
+                storeFile ks
+                storePassword System.getenv('BOMTV_KEY_PASS') ?: ''
+                keyAlias 'bomtv'
+                keyPassword System.getenv('BOMTV_KEY_PASS') ?: ''
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ks.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    def media3 = '1.4.1'
+    implementation "androidx.media3:media3-exoplayer:$media3"
+    implementation "androidx.media3:media3-exoplayer-hls:$media3"
+    implementation "androidx.media3:media3-ui:$media3"
+    implementation 'androidx.annotation:annotation-experimental:1.4.1'
+    implementation 'androidx.core:core:1.13.1'
+}

@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "BomTV"
-include ':app'
+include ':app', ':phone'

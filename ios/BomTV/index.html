@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0C10">
-<meta name="bom-web-version" content="10">
+<meta name="bom-web-version" content="12">
 <meta name="bom-native-min" content="4">
 <meta name="author" content="dRagon studio">
 <title>Bờm TV</title>
@@ -227,7 +227,7 @@ body.mini{padding-bottom:calc(84px + 72px + var(--sab))}
 .rb.pwr{background:#3A1C1F;color:#FF5A5F}.rb.pwr svg{width:26px;height:26px}
 .rb.on{color:var(--gold)}.rb.on svg{fill:rgba(255,197,61,.3)}
 .rb.sm{width:54px;height:54px;border-radius:50%}
-.dpad{position:relative;width:224px;height:224px;margin:4px auto 0;border-radius:50%;background:radial-gradient(circle at 50% 40%,#2F3340,#1E2129);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.4)}
+.dpad{position:relative;width:224px;height:224px;margin:0 auto 6px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#2F3340,#1E2129);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.4)}
 .dp{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:#E3E6EE;border-radius:16px;width:72px;height:66px}
 .dp svg{width:26px;height:26px}.dp small{font-size:9.5px;font-weight:700;color:#8C93A3;letter-spacing:.04em}
 .dp.up{top:4px;left:76px}.dp.dn{bottom:4px;left:76px;flex-direction:column-reverse}.dp.lf{left:4px;top:79px;width:66px}.dp.rt{right:4px;top:79px;width:66px}
@@ -248,7 +248,7 @@ body.mini{padding-bottom:calc(84px + 72px + var(--sab))}
 .ckeys .c1 i{background:#FF453A}.ckeys .c2 i{background:#34C759}.ckeys .c3 i{background:#FFD60A}.ckeys .c4 i{background:#0A84FF}
 .ckeys button.on{background:#343947;color:#fff}
 .rc .brand{text-align:center;font-size:11px;color:#5D6577;margin-top:12px;letter-spacing:.04em}.rc .brand b{color:#34C759}
-.rc .ckeys{margin-top:16px}
+.rc .ckeys{margin:0 0 30px}
 /* Tab Điều khiển: cố định dưới cửa sổ xem tivi, không cuộn */
 body.ctl{overflow:hidden;overscroll-behavior:none}
 body.ctl #pg-ctl.on{position:fixed;left:0;right:0;top:calc(var(--ptop,0px) + 56px + var(--sat) * var(--hdk,1));bottom:calc(64px + var(--sab) + var(--pbot,0px));display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;touch-action:manipulation}
@@ -353,18 +353,18 @@ body.ctl #pg-ctl .rc{margin:0;width:min(340px,calc(100vw - 32px));transform-orig
  <div class="page wrap" id="pg-ctl">
   <div class="rc" id="rc">
    <div class="lcd" id="rcLcd" hidden></div>
+   <div class="ckeys">
+    <button data-rc="zoom" class="c1" id="rcZoom"><i></i>Thu phóng</button>
+    <button data-rc="sleep" class="c2" id="rcSleep"><i></i>Hẹn giờ</button>
+    <button data-rc="pip" class="c3"><i></i>PiP</button>
+    <button data-rc="full" class="c4"><i></i>Toàn màn</button>
+   </div>
    <div class="dpad">
     <button class="dp up" data-rc="next" aria-label="Kênh tiếp"><span data-i="up"></span><small>CH+</small></button>
     <button class="dp lf" data-rc="volDown" aria-label="Giảm âm lượng"><span data-i="left"></span><small>VOL−</small></button>
     <button class="dp ok" data-rc="ok" aria-label="OK" id="rcOk">OK</button>
     <button class="dp rt" data-rc="volUp" aria-label="Tăng âm lượng"><span data-i="right"></span><small>VOL+</small></button>
     <button class="dp dn" data-rc="prev" aria-label="Kênh trước"><span data-i="down"></span><small>CH−</small></button>
-   </div>
-   <div class="ckeys">
-    <button data-rc="zoom" class="c1" id="rcZoom"><i></i>Thu phóng</button>
-    <button data-rc="sleep" class="c2" id="rcSleep"><i></i>Hẹn giờ</button>
-    <button data-rc="pip" class="c3"><i></i>PiP</button>
-    <button data-rc="full" class="c4"><i></i>Toàn màn</button>
    </div>
   </div>
  </div>
@@ -430,6 +430,11 @@ body.ctl #pg-ctl .rc{margin:0;width:min(340px,calc(100vw - 32px));transform-orig
 (function(){
 var DEF='https://iptv-org.github.io/iptv/countries/vn.m3u',SPORT_DEF='https://iptv-org.github.io/iptv/categories/sports.m3u',REPO='nongthin42/tvviet';
 var WEBV=+((document.querySelector('meta[name=bom-web-version]')||{}).content)||10;
+/* Android: cầu nối BomAndroid giả lập API messageHandlers của iOS (trả về Promise) */
+if(!(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.native)&&window.BomAndroid){(function(){var id=0,cb={};
+ window.__bomReply=function(i,ok,v){var c=cb[i];if(!c)return;delete cb[i];if(ok)c[0](v);else c[1](new Error(v))};
+ window.webkit={messageHandlers:{native:{postMessage:function(m){return new Promise(function(res,rej){var i=++id;cb[i]=[res,rej];BomAndroid.post(i,JSON.stringify(m))})}}}};
+ document.documentElement.classList.add('android');})()}
 var NAT=window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.native?webkit.messageHandlers.native:null;
 var ICONS={
  power:'<path d="M12 3.5v8"/><path d="M7.2 6.6a7.5 7.5 0 1 0 9.6 0"/>',mute:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',vol:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/>',list:'<path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20"/><circle cx="4.6" cy="6.5" r=".9" fill="currentColor"/><circle cx="4.6" cy="12" r=".9" fill="currentColor"/><circle cx="4.6" cy="17.5" r=".9" fill="currentColor"/>',up:'<path d="M6 14.5l6-6 6 6"/>',down:'<path d="M6 9.5l6 6 6-6"/>',left:'<path d="M14.5 6l-6 6 6 6"/>',right:'<path d="M9.5 6l6 6-6 6"/>',chup:'<path d="M6 14.5l6-6 6 6"/>',chdn:'<path d="M6 9.5l6 6 6-6"/>',recall:'<path d="M9 7H4.5V2.5"/><path d="M4.8 7A8 8 0 1 1 4 12"/>',mini:'<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 14.5h18"/>',back:'<path d="M9 5.5h10.5a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5.5-6.5z"/><path d="M11.5 9.5l5 5M16.5 9.5l-5 5"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',remote:'<rect x="7" y="2.5" width="10" height="19" rx="3.5"/><circle cx="12" cy="9" r="2.4"/><path d="M10 14.5h.01M14 14.5h.01M10 17.5h.01M14 17.5h.01"/>',
@@ -892,9 +897,15 @@ window.bomNative={
  insets:function(top,bottom){var r=document.documentElement.style;r.setProperty('--ptop',top+'px');r.setProperty('--pbot',bottom+'px');r.setProperty('--hdk',top>0?'0':'1');document.body.classList.toggle('pex',top>0);setTimeout(fitRemote,60)},
  channel:function(key){var c=byKey(key);if(!c)return;st.cur=c;schedAll=false;lastEpgSent='';setTimeout(sendEpg,50);st.recent=[c.key].concat(st.recent.filter(function(k){return k!==c.key})).slice(0,20);S.set('recent',st.recent);S.set('last',c.key);renderAll()},
  fav:function(key,on){var i=st.fav.indexOf(key);if(on&&i<0)st.fav.push(key);if(!on&&i>=0)st.fav.splice(i,1);S.set('fav',st.fav);renderAll()},
- closed:function(){st.cur=null;rs.active=false;renderAll()}
+ closed:function(){st.cur=null;rs.active=false;renderAll()},
+ toast:function(m){toast(m)}
 };
 
+window.bomBack=function(){
+ if($('sheet').classList.contains('on')){$('sheet').classList.remove('on');return true}
+ if(st.tab!=='home'){show('home');return true}
+ return false;
+};
 /* ---------- Phiên bản & cập nhật ngay trong app ---------- */
 var info={app:'',build:0,web:WEBV};
 function sheet(o){$('shImg').src=document.querySelector('.hd img').src;$('shT').textContent=o.t;$('shM').textContent=o.m;$('shOk').textContent=o.ok;$('shOk').onclick=function(){$('sheet').classList.remove('on');o.onOk()};$('sheet').classList.add('on')}
@@ -911,6 +922,11 @@ function checkUpdate(manual){
    $('applyNow').onclick=function(e){e.preventDefault();applyWeb()};
    if(!manual){applyWeb();return}
    sheet({t:'Bờm TV có bản cập nhật mới',m:'Bản cập nhật '+w+' đã được tải về. Chạm “Cập nhật ngay” để dùng luôn, không cần cài lại ứng dụng.',ok:'Cập nhật ngay',onOk:applyWeb});
+  }else if(info.platform==='android'&&(r.app||r.needNative)){
+   var inst=function(){toast('Đang tải bản mới…');NAT.postMessage({action:'installUpdate'}).catch(function(e){toast('Không tải được: '+errMsg(e))})};
+   $('updMsg').innerHTML='Có phiên bản ứng dụng mới. <a href="#" id="instNow" style="color:var(--acc2);font-weight:700">Tải &amp; cài đặt</a>';
+   $('instNow').onclick=function(e){e.preventDefault();inst()};
+   sheet({t:'Bờm TV có phiên bản mới',m:'Chạm “Tải & cài đặt” để tải bản mới và cài đè lên bản hiện tại. Danh sách yêu thích và cài đặt được giữ nguyên.',ok:'Tải & cài đặt',onOk:inst});
   }else if(r.needNative){
    $('updMsg').innerHTML='Bản mới cần cài lại ứng dụng (file BomTV.ipa) bằng Sideloadly hoặc AltStore.';
    if(manual)sheet({t:'Bản mới cần cài lại ứng dụng',m:'Bản cập nhật này thay đổi phần lõi của ứng dụng nên cần cài lại file BomTV.ipa bằng Sideloadly hoặc AltStore.',ok:'Mở trang tải',onOk:function(){NAT.postMessage({action:'open',url:'https://github.com/'+REPO+'/releases/tag/ios-latest'})}});
@@ -920,7 +936,7 @@ function checkUpdate(manual){
 $('chk').onclick=function(){checkUpdate(true)};
 var lastChk=Date.now();document.addEventListener('visibilitychange',function(){if(!document.hidden&&NAT&&Date.now()-lastChk>20*60000){lastChk=Date.now();checkUpdate(false)}});
 if(NAT)NAT.postMessage({action:'version'}).then(function(x){
- if(x&&typeof x==='object'){info.app=x.app;info.build=+x.build||0;$('iVer').textContent=x.app+' · cập nhật '+WEBV}else{$('iVer').textContent=String(x)}
+ if(x&&typeof x==='object'){info.app=x.app;info.platform=x.platform||'ios';info.build=+x.build||0;$('iVer').textContent=x.app+' · cập nhật '+WEBV}else{$('iVer').textContent=String(x)}
  setTimeout(function(){checkUpdate(false)},3500);
 }).catch(function(){});
 else $('iVer').textContent='Bản web · cập nhật '+WEBV;

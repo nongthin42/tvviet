@@ -1,0 +1,65 @@
+name: Build Android Phone
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'phone/**'
+      - 'ios/BomTV/index.html'
+      - '.github/workflows/build-phone.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Lấy khóa ký (giải mã bằng GitHub Secrets)
+        env:
+          KEY_SECRET: ${{ secrets.BOMTV_KEY_SECRET }}
+          BOMTV_KEY_PASS: ${{ secrets.BOMTV_KEY_PASS }}
+        run: |
+          export SECRET=$(printf '%s' "$KEY_SECRET" | tr -d ' \r\n\t')
+          if [ -z "$SECRET" ]; then
+            echo "::warning::Chưa có secret BOMTV_KEY_SECRET - APK dùng khóa tạm"
+            exit 0
+          fi
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in app/bomtv-release.jks.enc -out app/bomtv-release.jks -pass env:SECRET \
+            || { echo "::error::Secret BOMTV_KEY_SECRET không đúng"; exit 1; }
+          PASS=$(printf '%s' "$BOMTV_KEY_PASS" | tr -d ' \r\n\t')
+          echo "BOMTV_KEY_PASS=$PASS" >> "$GITHUB_ENV"
+
+      - name: Đóng gói APK điện thoại
+        run: gradle :phone:assembleRelease -Pvc=${{ github.run_number }} --no-daemon --stacktrace
+
+      - name: Đổi tên file
+        run: cp phone/build/outputs/apk/release/phone-release.apk BomTV-Phone.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BomTV-Phone-apk
+          path: BomTV-Phone.apk
+
+      - name: Đăng bản mới nhất lên mục Releases (tag phone-latest)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete phone-latest --yes --cleanup-tag || true
+          gh release create phone-latest BomTV-Phone.apk \
+            --title "Bờm TV điện thoại 1.${{ github.run_number }}" \
+            --notes "versionCode=${{ github.run_number }}
+          Tải trên điện thoại Android: https://github.com/${{ github.repository }}/releases/download/phone-latest/BomTV-Phone.apk" \
+            --latest=false
