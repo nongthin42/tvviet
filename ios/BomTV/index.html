@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0C10">
-<meta name="bom-web-version" content="12">
+<meta name="bom-web-version" content="13">
 <meta name="bom-native-min" content="4">
 <meta name="author" content="dRagon studio">
 <title>Bờm TV</title>
@@ -476,6 +476,11 @@ function ccName(k){return CC[k]||k.toUpperCase()}
 
 /* ---------- Đọc M3U ---------- */
 function commaIdx(l){var q=false;for(var i=0;i<l.length;i++){var c=l[i];if(c==='"')q=!q;else if(c===','&&!q)return i}return -1}
+/* Đổi tên / logo kênh: khóa là tvg-id (bỏ phần @…) hoặc tên gốc trong nguồn M3U */
+var RENAME={
+ 'HaGiangTV.vn':{name:'Tuyên Quang TV',logo:'https://commons.wikimedia.org/wiki/Special:FilePath/Truy%E1%BB%81n_h%C3%ACnh_Tuy%C3%AAn_Quang_Logo.png'}
+};
+function renameCh(c){var r=RENAME[(c.id||'').split('@')[0]]||RENAME[c.name];if(!r)return;if(r.name)c.name=r.name;if(r.logo)c.logo=r.logo}
 function parseM3U(t){
  var out=[],cur=null,lines=String(t).split(/\r?\n/);
  for(var i=0;i<lines.length;i++){
@@ -488,7 +493,7 @@ function parseM3U(t){
  var seen={};out.forEach(function(c){if(seen[c.key])c.key+='#'+(++seen[c.key]);else seen[c.key]=1});
  var po={};PROV.forEach(function(p,i){po[p.k]=i});
  out.sort(function(a,b){return po[a.prov]-po[b.prov]||a.name.localeCompare(b.name,'vi',{numeric:true,sensitivity:'base'})});
- out.forEach(function(c,i){c.num=i+1});
+ out.forEach(function(c,i){c.num=i+1;renameCh(c)});
  return out;
 }
 function build(cur,url){
