@@ -158,7 +158,7 @@ public class MainActivity extends Activity implements TvPlayer.Listener {
             playerView.full = full;
             playerView.applyMode();
         }
-        setImmersive(full || playerView.pip);
+        setFullUi(full || playerView.pip);
         int[] f = playerFrame();
         FrameLayout.LayoutParams p = (FrameLayout.LayoutParams) playerView.getLayoutParams();
         if (animated) {
@@ -195,7 +195,7 @@ public class MainActivity extends Activity implements TvPlayer.Listener {
     }
 
     @SuppressWarnings("deprecation")
-    private void setImmersive(boolean on) {
+    private void setFullUi(boolean on) {
         View d = getWindow().getDecorView();
         if (on) {
             d.setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
@@ -272,7 +272,7 @@ public class MainActivity extends Activity implements TvPlayer.Listener {
         playerView.full = false;
         playerView.applyMode();
         rotate(false);
-        setImmersive(false);
+        setFullUi(false);
         js("window.bomNative&&(bomNative.insets(0,0),bomNative.closed())");
     }
 
