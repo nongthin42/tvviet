@@ -108,9 +108,9 @@ public class TvPlayer extends FrameLayout {
     private final ImageButton miniPlayBtn, favBtn, closeBtn;
 
     private final Runnable hideOverlay = () -> showControls(false);
-    private final Runnable hideTag = () -> this.tagView.animate().alpha(0f).setDuration(250).start();
-    private final Runnable stall = () -> { if (!this.player.isPlaying()) showError(); };
-    private final Runnable sleepEnd = () -> { this.player.pause(); sleepMinutes = 0; updateSleep(); };
+    private Runnable hideTag;
+    private Runnable stall;
+    private Runnable sleepEnd;
 
     private int dp(float v) { return Math.round(v * dp); }
 
@@ -254,6 +254,9 @@ public class TvPlayer extends FrameLayout {
         }
         addView(info);
 
+        hideTag = () -> this.tagView.animate().alpha(0f).setDuration(250).start();
+        stall = () -> { if (!this.player.isPlaying()) showError(); };
+        sleepEnd = () -> { this.player.pause(); sleepMinutes = 0; updateSleep(); };
         setupGestures();
         player.addListener(new Player.Listener() {
             @Override public void onPlaybackStateChanged(int s) { updateStatus(); }
