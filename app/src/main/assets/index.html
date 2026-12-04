@@ -502,6 +502,21 @@ var RENAME={
  'HaGiangTV.vn':{name:'Tuyên Quang TV',logo:'https://commons.wikimedia.org/wiki/Special:FilePath/Truy%E1%BB%81n_h%C3%ACnh_Tuy%C3%AAn_Quang_Logo.png'}
 };
 function renameCh(c){var r=RENAME[(c.id||'').split('@')[0]]||RENAME[c.name];if(!r)return;if(r.name)c.name=r.name;if(r.logo)c.logo=r.logo}
+/* Xếp kênh: đưa các kênh (theo tvg-id) về đứng ngay sau một kênh, theo đúng thứ tự liệt kê */
+var PIN=[
+ {after:/^VTV\s*10\b/i,ids:['HaGiangTV.vn','AnNinhTV.vn']}
+];
+function pinCh(out){
+ PIN.forEach(function(p){
+  var mv=[];p.ids.forEach(function(id){out.forEach(function(c){if((c.id||'').split('@')[0]===id&&mv.indexOf(c)<0)mv.push(c)})});
+  if(!mv.length)return;
+  var rest=out.filter(function(c){return mv.indexOf(c)<0}),at=-1;
+  rest.forEach(function(c,i){if(p.after.test(c.name))at=i});
+  if(at<0)return;
+  var pv=rest[at].prov;mv.forEach(function(c){c.prov=pv});
+  out.length=0;Array.prototype.push.apply(out,rest.slice(0,at+1).concat(mv,rest.slice(at+1)));
+ });
+}
 function parseM3U(t){
  var out=[],cur=null,lines=String(t).split(/\r?\n/);
  for(var i=0;i<lines.length;i++){
@@ -515,6 +530,7 @@ function parseM3U(t){
  var seen={};out.forEach(function(c){if(seen[c.key])c.key+='#'+(++seen[c.key]);else seen[c.key]=1});
  var po={};PROV.forEach(function(p,i){po[p.k]=i});
  out.sort(function(a,b){return po[a.prov]-po[b.prov]||a.name.localeCompare(b.name,'vi',{numeric:true,sensitivity:'base'})});
+ pinCh(out);
  out.forEach(function(c,i){c.num=i+1;renameCh(c)});
  return out;
 }
